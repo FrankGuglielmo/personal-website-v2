@@ -23,6 +23,8 @@ export type Project = {
   /** Recognition shown as a small badge. */
   badge?: string;
   featured?: boolean;
+  /** Marks the most recent project, which the spotlight suggests first. */
+  latest?: boolean;
 };
 
 export const projects: Project[] = [
@@ -55,6 +57,7 @@ export const projects: Project[] = [
     blurb: "Real-time leaderboards via GameKit and dynamic letter generation for engaging gameplay.",
     badge: "On the App Store",
     featured: true,
+    latest: true,
   },
   {
     id: 2,

@@ -4,6 +4,8 @@ import { useEffect, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { resumePath } from "@/data/site";
+import { toggleTheme, useIsDark } from "@/lib/theme";
+import CommandPalette, { OPEN_PALETTE_EVENT } from "@/components/CommandPalette";
 
 type SectionId = "home" | "projects" | "experience";
 
@@ -17,25 +19,15 @@ const sections: { id: SectionId; label: string; href: string; icon: string }[] =
 const chromelessRoutes = ["/codenames", "/impostor", "/taboo"];
 
 function ThemeButton() {
-  const [isDark, setIsDark] = useState(false);
-
-  useEffect(() => {
-    setIsDark(document.documentElement.classList.contains("dark"));
-  }, []);
-
-  const toggle = () => {
-    const next = !isDark;
-    setIsDark(next);
-    const root = document.documentElement;
-    root.classList.toggle("dark", next);
-    root.classList.toggle("light", !next);
-    try {
-      localStorage.setItem("theme", next ? "dark" : "light");
-    } catch {}
-  };
-
+  const isDark = useIsDark();
   return (
-    <button type="button" className="fg-mode" onClick={toggle} aria-pressed={isDark} aria-label="Dark appearance">
+    <button
+      type="button"
+      className="fg-mode"
+      onClick={(event) => toggleTheme(event.currentTarget)}
+      aria-pressed={isDark}
+      aria-label="Dark appearance"
+    >
       <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true">
         <circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" strokeWidth="2" />
         <path d="M12 3a9 9 0 010 18z" fill="currentColor" />
@@ -44,10 +36,26 @@ function ThemeButton() {
   );
 }
 
+function SearchIcon() {
+  return (
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+      <circle cx="11" cy="11" r="7" stroke="currentColor" strokeWidth="2" />
+      <path d="M16.5 16.5L21 21" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
+    </svg>
+  );
+}
+
+const openPalette = () => window.dispatchEvent(new Event(OPEN_PALETTE_EVENT));
+
 export default function SiteNav() {
   const pathname = usePathname() ?? "/";
   const isHome = pathname === "/";
   const [homeSection, setHomeSection] = useState<SectionId>("home");
+  const [shortcut, setShortcut] = useState("⌘K");
+
+  useEffect(() => {
+    if (!/Mac|iPhone|iPad/.test(navigator.platform)) setShortcut("Ctrl K");
+  }, []);
 
   useEffect(() => {
     if (!isHome) return;
@@ -84,6 +92,10 @@ export default function SiteNav() {
           Resume
         </a>
         <span className="fg-nav-sep" aria-hidden="true" />
+        <button type="button" className="fg-search" onClick={openPalette} aria-label="Open spotlight" aria-keyshortcuts="Meta+K Control+K">
+          <SearchIcon />
+          <kbd className="fg-kbd">{shortcut}</kbd>
+        </button>
         <ThemeButton />
       </nav>
 
@@ -99,9 +111,13 @@ export default function SiteNav() {
           ))}
         </nav>
         <div className="fg-glass" style={{ borderRadius: "50%" }}>
-          <ThemeButton />
+          <button type="button" className="fg-mode" onClick={openPalette} aria-label="Open spotlight">
+            <SearchIcon />
+          </button>
         </div>
       </div>
+
+      <CommandPalette />
     </>
   );
 }

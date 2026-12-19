@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import { usePathname } from "next/navigation";
 import { resumePath, socialProfiles } from "@/data/site";
+import { toggleTheme, useIsDark } from "@/lib/theme";
 
 const cities = [
   { label: "New York", timeZone: "America/New_York" },
@@ -35,6 +36,7 @@ const chromelessRoutes = ["/codenames", "/impostor", "/taboo"];
 
 export default function SiteFooter() {
   const pathname = usePathname() ?? "/";
+  const isDark = useIsDark();
   if (chromelessRoutes.some((route) => pathname.startsWith(route))) return null;
 
   const [github, handshake, linkedin] = socialProfiles;
@@ -46,6 +48,9 @@ export default function SiteFooter() {
           <a href={linkedin} target="_blank" rel="noreferrer">LinkedIn</a>
           <a href={handshake} target="_blank" rel="noreferrer">Handshake</a>
           <a href={resumePath} target="_blank" rel="noreferrer">Resume</a>
+          <button type="button" className="fg-footer-mode" onClick={(event) => toggleTheme(event.currentTarget)}>
+            {isDark ? "Light appearance" : "Dark appearance"}
+          </button>
         </nav>
         <Clocks />
       </div>
