@@ -6,13 +6,14 @@ export const siteTitle = "Frank Guglielmo — Forward Deployed Engineer";
 
 /** First sentence of the homepage hero. */
 export const heroLead =
-  "I'm a hands-on Forward Deployed Engineer and app developer, continually exploring ways to create and share impactful ideas through technology.";
+  "Forward Deployed Engineer at Handshake and iOS developer.";
 
 /** Second sentence of the homepage hero. */
 export const heroSupport =
-  "My work revolves around building systems and apps that unite people in meaningful ways.";
+  "I build systems and apps that bring people together.";
 
-export const siteDescription = heroLead;
+export const siteDescription =
+  "Frank Guglielmo is a Forward Deployed Engineer at Handshake and an iOS developer who builds systems and apps that bring people together.";
 
 export const socialProfiles = [
   "https://github.com/FrankGuglielmo",
@@ -20,12 +21,17 @@ export const socialProfiles = [
   "https://www.linkedin.com/in/fdguglielmo/",
 ] as const;
 
+export const resumePath = "/FrankGuglielmoResume-15.pdf";
+
 export const ogImage = {
-  url: "/images/headshot-no-bg.png",
-  width: 1161,
-  height: 1131,
-  alt: "Frank Guglielmo",
+  url: "/images/og.png",
+  width: 1200,
+  height: 630,
+  alt: "Frank Guglielmo, Forward Deployed Engineer and iOS developer",
 } as const;
+
+/** Square portrait, used where a photo of the person is wanted. */
+export const portraitPath = "/images/headshot-no-bg.png";
 
 /** Public routes that should be indexed. Playground is omitted. */
 export const indexablePaths = [
@@ -74,7 +80,7 @@ export function pageMetadata({
       images: [ogImage],
     },
     twitter: {
-      card: "summary",
+      card: "summary_large_image",
       title: fullTitle,
       description,
       images: [ogImage.url],

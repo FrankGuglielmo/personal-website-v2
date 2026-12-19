@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="Spot app icon">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#8E78FF"/>
+      <stop offset="1" stop-color="#4326C4"/>
+    </linearGradient>
+  </defs>
+  <rect width="512" height="512" fill="url(#bg)"/>
+  <ellipse cx="256" cy="446" rx="76" ry="13" fill="#1B0F5C" opacity=".28"/>
+  <path d="M256 438c-52-78-124-136-124-222a124 124 0 1 1 248 0c0 86-72 144-124 222z" fill="#fff"/>
+  <circle cx="256" cy="216" r="62" fill="#5B3FE0"/>
+  <circle cx="256" cy="216" r="26" fill="#fff"/>
+</svg>

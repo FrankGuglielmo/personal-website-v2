@@ -11,7 +11,7 @@ type Props = {
 export default function LegalPage({ title, brand, children }: Props) {
   const year = new Date().getFullYear();
   return (
-    <main className="min-h-dvh py-10 site-content">
+    <main id="main" className="min-h-dvh py-10 md:pt-28 site-content">
       <section className="container mx-auto px-4 md:px-8 lg:px-12 xl:px-20">
         <Card variant="glass" density="comfortable">
           <div className="flex items-center justify-between gap-3 mb-6">

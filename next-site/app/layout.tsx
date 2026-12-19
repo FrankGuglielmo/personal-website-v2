@@ -1,10 +1,11 @@
 import type { Metadata, Viewport } from "next";
 import Script from "next/script";
-import Navbar from "@/components/Navbar";
-import Sidebar from "@/components/Sidebar";
+import SiteNav from "@/components/SiteNav";
+import SiteFooter from "@/components/SiteFooter";
 import { Analytics } from "@vercel/analytics/next"
 import { ogImage, siteDescription, siteName, siteTitle, siteUrl } from "@/data/site";
 import "./globals.css";
+import "./site.css";
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
@@ -16,9 +17,6 @@ export const metadata: Metadata = {
   applicationName: siteName,
   authors: [{ name: siteName, url: siteUrl }],
   creator: siteName,
-  alternates: {
-    canonical: siteUrl,
-  },
   openGraph: {
     type: "website",
     url: siteUrl,
@@ -28,7 +26,7 @@ export const metadata: Metadata = {
     images: [ogImage],
   },
   twitter: {
-    card: "summary",
+    card: "summary_large_image",
     title: siteTitle,
     description: siteDescription,
     images: [ogImage.url],
@@ -52,6 +50,10 @@ export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
   viewportFit: "cover",
+  themeColor: [
+    { media: "(prefers-color-scheme: light)", color: "#f5f5f7" },
+    { media: "(prefers-color-scheme: dark)", color: "#000000" },
+  ],
 };
 
 export default function RootLayout({
@@ -75,10 +77,11 @@ export default function RootLayout({
             })();
           `}
         </Script>
-        <Sidebar />
-        <div className="site-content lg:pl-[22rem]">
-          <Navbar />
+        <a href="#main" className="fg-skip">Skip to content</a>
+        <SiteNav />
+        <div className="site-content">
           {children}
+          <SiteFooter />
           <Analytics />
         </div>
       </body>
