@@ -1,10 +1,11 @@
 import type { Metadata, Viewport } from "next";
 import Script from "next/script";
-import Navbar from "@/components/Navbar";
-import Sidebar from "@/components/Sidebar";
+import SiteNav from "@/components/SiteNav";
+import SiteFooter from "@/components/SiteFooter";
 import { Analytics } from "@vercel/analytics/next"
 import { ogImage, siteDescription, siteName, siteTitle, siteUrl } from "@/data/site";
 import "./globals.css";
+import "./site.css";
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
@@ -75,10 +76,11 @@ export default function RootLayout({
             })();
           `}
         </Script>
-        <Sidebar />
-        <div className="site-content lg:pl-[22rem]">
-          <Navbar />
+        <a href="#main" className="fg-skip">Skip to content</a>
+        <SiteNav />
+        <div className="site-content">
           {children}
+          <SiteFooter />
           <Analytics />
         </div>
       </body>

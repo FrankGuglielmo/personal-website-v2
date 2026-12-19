@@ -17,8 +17,8 @@
   --radius-3xl: 28px;
 
   /* Average tone of each background image; Safari paints this behind its toolbars and in overscroll */
-  --page-bg-light: #c09ec5;
-  --page-bg-dark: #33296f;
+  --page-bg-light: #f5f5f7;
+  --page-bg-dark: #000000;
   --page-bg: var(--page-bg-light);
 }
 

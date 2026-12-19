@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="Song Analysis icon">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#FF8A5C"/>
+      <stop offset=".55" stop-color="#E23A8E"/>
+      <stop offset="1" stop-color="#6B2BD9"/>
+    </linearGradient>
+  </defs>
+  <rect width="512" height="512" fill="url(#bg)"/>
+  <g fill="#fff">
+    <rect x="90" y="196" width="44" height="120" rx="22"/>
+    <rect x="162" y="146" width="44" height="220" rx="22"/>
+    <rect x="234" y="106" width="44" height="300" rx="22"/>
+    <rect x="306" y="166" width="44" height="180" rx="22"/>
+    <rect x="378" y="216" width="44" height="80" rx="22"/>
+  </g>
+</svg>

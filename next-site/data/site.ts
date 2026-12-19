@@ -6,19 +6,22 @@ export const siteTitle = "Frank Guglielmo — Forward Deployed Engineer";
 
 /** First sentence of the homepage hero. */
 export const heroLead =
-  "I'm a hands-on Forward Deployed Engineer and app developer, continually exploring ways to create and share impactful ideas through technology.";
+  "Forward Deployed Engineer at Handshake and iOS developer.";
 
 /** Second sentence of the homepage hero. */
 export const heroSupport =
-  "My work revolves around building systems and apps that unite people in meaningful ways.";
+  "I build systems and apps that bring people together.";
 
-export const siteDescription = heroLead;
+export const siteDescription =
+  "Frank Guglielmo is a Forward Deployed Engineer at Handshake and an iOS developer who builds systems and apps that bring people together.";
 
 export const socialProfiles = [
   "https://github.com/FrankGuglielmo",
   "https://app.joinhandshake.com/profiles/frank",
   "https://www.linkedin.com/in/fdguglielmo/",
 ] as const;
+
+export const resumePath = "/FrankGuglielmoResume-15.pdf";
 
 export const ogImage = {
   url: "/images/headshot-no-bg.png",

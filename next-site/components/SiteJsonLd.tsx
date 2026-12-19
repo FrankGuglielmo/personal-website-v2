@@ -1,5 +1,5 @@
 import { projects } from "@/data/projects";
-import { heroLead, heroSupport, ogImage, siteDescription, siteName, siteUrl, socialProfiles } from "@/data/site";
+import { ogImage, siteDescription, siteName, siteUrl, socialProfiles } from "@/data/site";
 
 const personId = `${siteUrl}/#person`;
 const websiteId = `${siteUrl}/#website`;
@@ -29,7 +29,7 @@ export default function SiteJsonLd() {
         name: siteName,
         url: siteUrl,
         jobTitle: "Forward Deployed Engineer",
-        description: `${heroLead} ${heroSupport}`,
+        description: siteDescription,
         image: `${siteUrl}${ogImage.url}`,
         sameAs: [...socialProfiles],
       },
@@ -44,7 +44,7 @@ export default function SiteJsonLd() {
             "@type": "CreativeWork",
             name: project.title,
             description: project.cardDescription,
-            ...(project.url ? { url: project.url } : {}),
+            url: `${siteUrl}/projects/${project.slug}`,
           },
         })),
       },
