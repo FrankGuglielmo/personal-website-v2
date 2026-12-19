@@ -135,6 +135,9 @@ body {
     radial-gradient(34% 58% at 62% 45%, var(--fg-glow-2), transparent 70%),
     radial-gradient(30% 52% at 80% 70%, var(--fg-glow-3), transparent 70%);
   filter: blur(30px); opacity: 0.95;
+  /* Fade the glow out before the edges of the hero, which clips it, so no hard line shows. */
+  -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 34%, #000 58%, transparent 92%);
+  mask-image: linear-gradient(to bottom, transparent 0, #000 34%, #000 58%, transparent 92%);
 }
 .fg-dock { position: relative; display: inline-flex; gap: 26px; padding: 22px 28px 16px; border-radius: 40px; list-style: none; margin: 0; }
 .fg-app { display: block; width: 92px; font-size: 13px; font-weight: 500; color: var(--fg-ink); border-radius: 18px; }
