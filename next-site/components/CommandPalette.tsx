@@ -280,7 +280,7 @@ export default function CommandPalette() {
               >
                 <span className="fg-palette-icon">
                   {item.image ? (
-                    <Image src={item.image} alt="" width={72} height={72} sizes="36px" />
+                    <Image src={item.image} alt="" width={72} height={72} sizes="36px" loading="eager" />
                   ) : (
                     <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
                       <path d={item.glyph} />

@@ -1,5 +1,5 @@
 import { projects } from "@/data/projects";
-import { ogImage, siteDescription, siteName, siteUrl, socialProfiles } from "@/data/site";
+import { portraitPath, siteDescription, siteName, siteUrl, socialProfiles } from "@/data/site";
 
 const personId = `${siteUrl}/#person`;
 const websiteId = `${siteUrl}/#website`;
@@ -30,7 +30,8 @@ export default function SiteJsonLd() {
         url: siteUrl,
         jobTitle: "Forward Deployed Engineer",
         description: siteDescription,
-        image: `${siteUrl}${ogImage.url}`,
+        image: `${siteUrl}${portraitPath}`,
+        worksFor: { "@type": "Organization", name: "Handshake", url: "https://joinhandshake.com" },
         sameAs: [...socialProfiles],
       },
       {

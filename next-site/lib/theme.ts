@@ -47,7 +47,6 @@ export function toggleTheme(origin?: Element | null) {
   const y = rect ? rect.top + rect.height / 2 : 0;
   const radius = Math.hypot(Math.max(x, window.innerWidth - x), Math.max(y, window.innerHeight - y));
 
-  root.classList.add("fg-theme-switching");
   const transition = document.startViewTransition(() => applyTheme(next));
   transition.ready
     .then(() => {
@@ -57,5 +56,4 @@ export function toggleTheme(origin?: Element | null) {
       );
     })
     .catch(() => {});
-  transition.finished.finally(() => root.classList.remove("fg-theme-switching"));
 }

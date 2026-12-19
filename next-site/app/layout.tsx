@@ -17,9 +17,6 @@ export const metadata: Metadata = {
   applicationName: siteName,
   authors: [{ name: siteName, url: siteUrl }],
   creator: siteName,
-  alternates: {
-    canonical: siteUrl,
-  },
   openGraph: {
     type: "website",
     url: siteUrl,
@@ -29,7 +26,7 @@ export const metadata: Metadata = {
     images: [ogImage],
   },
   twitter: {
-    card: "summary",
+    card: "summary_large_image",
     title: siteTitle,
     description: siteDescription,
     images: [ogImage.url],
@@ -53,6 +50,10 @@ export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
   viewportFit: "cover",
+  themeColor: [
+    { media: "(prefers-color-scheme: light)", color: "#f5f5f7" },
+    { media: "(prefers-color-scheme: dark)", color: "#000000" },
+  ],
 };
 
 export default function RootLayout({

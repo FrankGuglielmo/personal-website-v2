@@ -18,9 +18,11 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
   const { slug } = await params;
   const project = getProject(slug);
   if (!project) return {};
+  // Search results cut descriptions off near 160 characters, so add detail only when it fits.
+  const full = `${project.projectDescription} ${project.blurb}`;
   return pageMetadata({
     title: project.title,
-    description: `${project.projectDescription} ${project.blurb}`,
+    description: full.length <= 160 ? full : project.projectDescription,
     path: `/projects/${project.slug}`,
   });
 }

@@ -35,9 +35,26 @@
   --fg-glow-3: #8a2d6b;
 }
 
-/* The photo backgrounds are retired: the canvas is a solid color. */
-body::before,
-body::after { display: none; }
+/* Without JavaScript no theme class is set, so follow the system setting. */
+@media (prefers-color-scheme: dark) {
+  :root:not(.light):not(.dark) {
+    --fg-canvas: #000000;
+    --fg-surface: #1c1c1e;
+    --fg-ink: #f5f5f7;
+    --fg-ink-2: #a6a6ac;
+    --fg-line: rgba(255, 255, 255, 0.14);
+    --fg-accent: #b5a6ff;
+    --fg-accent-ink: #15103a;
+    --fg-tint: rgba(181, 166, 255, 0.16);
+    --fg-glass: rgba(44, 44, 48, 0.6);
+    --fg-glass-solid: #2c2c30;
+    --fg-glass-shadow: 0 1px 0 rgba(255, 255, 255, 0.16) inset, 0 12px 40px rgba(0, 0, 0, 0.5), 0 0 0 0.5px rgba(255, 255, 255, 0.12);
+    --fg-glow-1: #4a35c9;
+    --fg-glow-2: #1e5fa8;
+    --fg-glow-3: #8a2d6b;
+  }
+}
+
 html { background-color: var(--fg-canvas); scroll-behavior: smooth; scroll-padding-top: 88px; }
 body {
   background: var(--fg-canvas);
@@ -198,7 +215,7 @@ body {
 .fg-job li { margin-top: 6px; }
 .fg-job details { margin-top: 2px; }
 .fg-job summary {
-  display: inline-block; margin-top: 10px; color: var(--fg-accent); font-weight: 600; font-size: 15px;
+  display: inline-flex; align-items: center; min-height: 44px; margin-top: 2px; color: var(--fg-accent); font-weight: 600; font-size: 15px;
   cursor: pointer; list-style: none; border-radius: 6px;
 }
 .fg-job summary::-webkit-details-marker { display: none; }
@@ -206,8 +223,8 @@ body {
 
 /* Project page */
 .fg-project { padding: 124px 0 0; }
-.fg-back { display: inline-flex; align-items: center; gap: 4px; color: var(--fg-accent); font-weight: 600; font-size: 15px; border-radius: 6px; }
-.fg-project-head { display: flex; gap: 28px; align-items: center; margin-top: 28px; }
+.fg-back { display: inline-flex; align-items: center; gap: 4px; min-height: 44px; color: var(--fg-accent); font-weight: 600; font-size: 15px; border-radius: 6px; }
+.fg-project-head { display: flex; gap: 28px; align-items: center; margin-top: 16px; }
 .fg-project-head > img { width: 128px; height: 128px; border-radius: 22.5%; object-fit: cover; flex: none; background: #fff; box-shadow: 0 0 0 0.5px var(--fg-line), 0 14px 30px rgba(0, 0, 0, 0.14); }
 .fg-project h1 { font-size: clamp(40px, 6.4vw, 72px); line-height: 1.04; letter-spacing: -0.04em; font-weight: 700; }
 .fg-project-lede { font-size: clamp(19px, 2.2vw, 24px); color: var(--fg-ink-2); margin-top: 10px; letter-spacing: -0.018em; line-height: 1.35; max-width: 640px; }
@@ -228,8 +245,9 @@ body {
 /* Footer */
 .fg-footer { margin-top: 104px; border-top: 1px solid var(--fg-line); padding: 28px 0 48px; font-size: 14px; color: var(--fg-ink-2); }
 .fg-footer .fg-wrap { display: flex; justify-content: space-between; gap: 16px 32px; flex-wrap: wrap; align-items: center; }
-.fg-footer nav { display: flex; gap: 22px; flex-wrap: wrap; color: var(--fg-ink); }
+.fg-footer nav { display: flex; gap: 0 22px; flex-wrap: wrap; color: var(--fg-ink); }
 .fg-footer nav a { padding: 6px 0; border-radius: 4px; }
+.fg-footer nav a, .fg-footer-mode { min-height: 44px; display: inline-flex; align-items: center; }
 .fg-footer nav a:hover { color: var(--fg-accent); }
 .fg-clocks { display: flex; gap: 20px; font-variant-numeric: tabular-nums; min-height: 21px; }
 
@@ -370,3 +388,10 @@ body {
   .fg-palette[open], .fg-palette[open]::backdrop { animation: none; }
   .fg-search { transition: none; }
 }
+
+/* Page not found */
+.fg-missing { padding: 180px 0 40px; text-align: center; }
+.fg-missing h1 { font-size: clamp(40px, 7vw, 72px); line-height: 1.05; letter-spacing: -0.04em; font-weight: 700; }
+.fg-missing p { font-size: 21px; color: var(--fg-ink-2); margin: 14px auto 0; max-width: 480px; }
+.fg-missing .fg-cta { margin-top: 28px; }
+@media (max-width: 720px) { .fg-missing { padding-top: 96px; } }

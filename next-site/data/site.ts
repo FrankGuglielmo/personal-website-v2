@@ -24,11 +24,14 @@ export const socialProfiles = [
 export const resumePath = "/FrankGuglielmoResume-15.pdf";
 
 export const ogImage = {
-  url: "/images/headshot-no-bg.png",
-  width: 1161,
-  height: 1131,
-  alt: "Frank Guglielmo",
+  url: "/images/og.png",
+  width: 1200,
+  height: 630,
+  alt: "Frank Guglielmo, Forward Deployed Engineer and iOS developer",
 } as const;
+
+/** Square portrait, used where a photo of the person is wanted. */
+export const portraitPath = "/images/headshot-no-bg.png";
 
 /** Public routes that should be indexed. Playground is omitted. */
 export const indexablePaths = [
@@ -77,7 +80,7 @@ export function pageMetadata({
       images: [ogImage],
     },
     twitter: {
-      card: "summary",
+      card: "summary_large_image",
       title: fullTitle,
       description,
       images: [ogImage.url],
