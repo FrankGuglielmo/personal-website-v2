@@ -27,10 +27,10 @@ export const workItems: WorkItem[] = [
         endDate: "Present",
         type: "Full-time",
         description: [
-          "Owned a scaling lane across task architecture, environment QA, work decomposition, and team allocation for a 3,000+ task program tied to approximately $9M in revenue.",
-          "Led an end-to-end, multi-domain delivery from asset conversion and validation through API upload, directly enabling at least $1.38M in billable scope and generalizing the tooling for reuse.",
-          "Created reusable packaging, QA, registry, and delivery workflows for reinforcement-learning environments, reducing a recurring customer-documentation task from about a day to roughly an hour.",
-          "Designed a shared AI gateway that migrated all production LLM traffic off a legacy path in under two weeks, added team-level cost attribution, and turned field insight into product improvements and durable operating playbooks."
+          "Owned a scaling lane across task architecture, environment QA, work decomposition, and team allocation for a program of thousands of tasks tied to seven-figure revenue.",
+          "Led an end-to-end, multi-domain delivery from asset conversion and validation through API upload, directly enabling seven-figure billable scope and generalizing the tooling for reuse.",
+          "Created reusable packaging, QA, and delivery workflows for machine-learning deliverables, reducing a recurring documentation task from about a day to roughly an hour.",
+          "Designed shared AI infrastructure that moved production model traffic onto a common path in under two weeks, added team-level cost attribution, and turned field insight into product improvements and durable operating playbooks."
         ]
       },
       {
@@ -55,7 +55,7 @@ export const workItems: WorkItem[] = [
         endDate: "Present",
         type: "Internship",
         description: [
-          "Developed a modular \"Cluster Manager\" to orchestrate multi-modal app actions (audio playback, animations, camera moves) in parallel with complex start/end conditions",
+          "Developed a bespoke audio spooling and orchestration mechanism to run multi-modal app actions (audio playback, animations, camera moves) in parallel with complex start/end conditions",
           "Emphasized thread-safety & concurrency control to ensure smooth updates under frequent user/server events",
           "Implemented a system for creating new users & conversations via an admin portal for regression testing & feature development"
         ]

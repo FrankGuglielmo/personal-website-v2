@@ -10,7 +10,7 @@ export const workData = [
           endDate: "Present",
           type: "Internship",
           description: [
-            "Developed a modular \"Cluster Manager\" to orchestrate multi-modal app actions (audio playback, animations, camera moves) in parallel with complex start/end conditions",
+            "Developed a bespoke audio spooling and orchestration mechanism to run multi-modal app actions (audio playback, animations, camera moves) in parallel with complex start/end conditions",
             "Emphasized thread-safety & concurrency control to ensure smooth updates under frequent user/server events",
             "Implemented a system for creating new users & conversations via an admin portal for regression testing & feature development"
           ]
