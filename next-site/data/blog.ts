@@ -1,20 +1,27 @@
 export type BlogPost = {
   id: number;
+  /** URL segment for the post's page: /blog/<slug> */
+  slug: string;
   title: string;
   date: string;
+  /** The same date in ISO form, for machines. */
+  isoDate: string;
   readLength: string;
-  image: string;
+  /** Optional lead image. Leave it out unless the image is yours to publish. */
+  image?: string;
   summary: string;
+  /** Trusted HTML written by the site owner. */
   content: string;
 };
 
 export const blogPosts: BlogPost[] = [
   {
     id: 3,
+    slug: "gta-6-launch-day",
     title: "GTA 6 - How to Prevent a Global Gaming Disaster on Day One",
     date: "March 18, 2025",
+    isoDate: "2025-03-18",
     readLength: "4 min read",
-    image: "/images/blog/gta-6.webp",
     summary:
       "I've been waiting for it. You've been waiting for it. What's it going to take for a smooth launch of GTA 6?",
     content: `
@@ -47,3 +54,7 @@ export const blogPosts: BlogPost[] = [
 ];
 
 
+
+export function getPost(slug: string): BlogPost | undefined {
+  return blogPosts.find((post) => post.slug === slug.toLowerCase());
+}

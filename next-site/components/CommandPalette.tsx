@@ -6,6 +6,7 @@ import { usePathname, useRouter } from "next/navigation";
 import { projects } from "@/data/projects";
 import { workItems } from "@/data/work";
 import { funLines } from "@/data/facts";
+import { blogPosts } from "@/data/blog";
 import { resumePath, socialProfiles } from "@/data/site";
 import { toggleTheme, useIsDark } from "@/lib/theme";
 
@@ -37,6 +38,7 @@ const glyphs = {
   doc: "M14 3H6a2 2 0 00-2 2v14a2 2 0 002 2h12a2 2 0 002-2V9zm1 7V4.5L19.5 10zM8 13h8v2H8zm0 4h8v2H8z",
   link: "M14 4h6v6h-2V7.4l-7.3 7.3-1.4-1.4L16.6 6H14zM5 6h6v2H6v10h10v-5h2v6a1 1 0 01-1 1H5a1 1 0 01-1-1V7a1 1 0 011-1z",
   moon: "M12 3a9 9 0 100 18 9 9 0 000-18zm0 2v14a7 7 0 010-14z",
+  pen: "M16.9 3.6a2 2 0 012.8 0l.7.7a2 2 0 010 2.8L9 18.5 4 20l1.5-5zM14.5 6l3.5 3.5",
 };
 
 function randomIndex(length: number, not: number): number {
@@ -154,6 +156,17 @@ export default function CommandPalette() {
           keywords: p.technologies.join(" "),
           href: `/projects/${p.slug}`,
         })),
+      // The blog has no link anywhere else on the site: searching here is the way in.
+      { id: "blog", title: "Blog", subtitle: "Writing you can only reach from here", kind: "Hidden", glyph: glyphs.pen, keywords: "writing posts articles essays notes", href: "/blog" },
+      ...blogPosts.map<Item>((post) => ({
+        id: `post-${post.slug}`,
+        title: post.title,
+        subtitle: `${post.date}. ${post.readLength}`,
+        kind: "Post",
+        glyph: glyphs.pen,
+        keywords: `blog writing post article ${post.summary}`,
+        href: `/blog/${post.slug}`,
+      })),
       { id: "go-home", title: "Home", kind: "Section", glyph: glyphs.home, href: "/" },
       { id: "go-projects", title: "Projects", kind: "Section", glyph: glyphs.grid, href: "/#projects" },
       { id: "resume", title: "Resume", subtitle: "Opens the PDF", kind: "Document", glyph: glyphs.doc, keywords: "cv pdf download", href: resumePath, external: true },

@@ -395,3 +395,29 @@ body {
 .fg-missing p { font-size: 21px; color: var(--fg-ink-2); margin: 14px auto 0; max-width: 480px; }
 .fg-missing .fg-cta { margin-top: 28px; }
 @media (max-width: 720px) { .fg-missing { padding-top: 96px; } }
+
+/* Blog: reachable only from the spotlight */
+.fg-wrap-narrow { max-width: 760px; }
+.fg-blog { padding: 124px 0 0; }
+.fg-blog h1 { font-size: clamp(36px, 5.6vw, 56px); line-height: 1.07; letter-spacing: -0.035em; font-weight: 700; }
+.fg-posts { list-style: none; padding: 0; margin: 36px 0 0; display: grid; gap: 16px; }
+.fg-post-card { padding: 28px 32px; }
+.fg-post-card h2 { font-size: 24px; line-height: 1.2; letter-spacing: -0.022em; font-weight: 700; margin-top: 6px; }
+.fg-post-meta { font-size: 14px; color: var(--fg-ink-2); font-variant-numeric: tabular-nums; }
+.fg-post-head { margin-top: 12px; }
+.fg-post-head h1 { margin-top: 8px; }
+.fg-prose { margin-top: 40px; font-size: 19px; line-height: 1.6; letter-spacing: -0.012em; }
+.fg-prose p { margin-top: 1.1em; }
+.fg-prose h2 { font-size: 30px; line-height: 1.15; letter-spacing: -0.028em; font-weight: 700; margin-top: 1.8em; }
+.fg-prose h3 { font-size: 22px; line-height: 1.25; letter-spacing: -0.02em; font-weight: 700; margin-top: 1.6em; }
+/* Headings carry their own weight; older posts doubled up with underline and italics. */
+.fg-prose h2 u, .fg-prose h3 u, .fg-prose h2 i, .fg-prose h3 i { text-decoration: none; font-style: normal; }
+.fg-prose a { color: var(--fg-accent); text-decoration: underline; text-underline-offset: 3px; }
+.fg-prose ul, .fg-prose ol { margin-top: 1.1em; padding-left: 1.3em; list-style: revert; }
+.fg-prose img { max-width: 100%; height: auto; border-radius: 18px; }
+@media (max-width: 720px) {
+  .fg-blog { padding-top: 40px; }
+  .fg-post-card { padding: 22px 22px; }
+  .fg-prose { font-size: 18px; margin-top: 28px; }
+  .fg-prose h2 { font-size: 26px; }
+}

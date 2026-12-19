@@ -5,8 +5,8 @@ const nextConfig: NextConfig = {
     return [
       // Legacy CRA routes → Next.js destinations
       { source: "/Atom", destination: "/Atom/support", permanent: true },
-      { source: "/blog", destination: "/", permanent: true },
-      { source: "/blog/:postId", destination: "/", permanent: true },
+      // The old site addressed posts by number
+      { source: "/blog/3", destination: "/blog/gta-6-launch-day", permanent: true },
     ];
   },
 };
