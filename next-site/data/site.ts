@@ -31,7 +31,7 @@ export const ogImage = {
 } as const;
 
 /** Square portrait, used where a photo of the person is wanted. */
-export const portraitPath = "/images/headshot-no-bg.png";
+export const portraitPath = "/images/headshot.jpg";
 
 /** Public routes that should be indexed. Playground is omitted. */
 export const indexablePaths = [

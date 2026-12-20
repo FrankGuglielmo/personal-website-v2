@@ -5,7 +5,7 @@ import { projects } from "@/data/projects";
 import { CompactTile, FeaturedTile } from "@/components/ProjectTiles";
 import ExperienceList from "@/components/ExperienceList";
 import SiteJsonLd from "@/components/SiteJsonLd";
-import { heroLead, heroSupport, pageMetadata, resumePath, siteDescription, siteName } from "@/data/site";
+import { heroLead, heroSupport, pageMetadata, portraitPath, resumePath, siteDescription, siteName } from "@/data/site";
 
 export const metadata: Metadata = pageMetadata({
   title: siteName,
@@ -24,7 +24,7 @@ export default function Home() {
       <section id="home" className="fg-hero" aria-labelledby="hero-title">
         <div className="fg-wrap">
           <div className="fg-avatar">
-            <Image src="/images/headshot-no-bg.png" alt="Frank Guglielmo" width={288} height={280} sizes="144px" priority />
+            <Image src={portraitPath} alt="Frank Guglielmo" width={800} height={800} sizes="112px" priority />
           </div>
           <h1 id="hero-title">Hi, I&rsquo;m Frank.</h1>
           <p className="fg-lede">
