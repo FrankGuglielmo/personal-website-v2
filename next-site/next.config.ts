@@ -1,6 +1,9 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
+  async rewrites() {
+    return [{ source: "/handshake-mission", destination: "/handshake-mission.html" }];
+  },
   async redirects() {
     return [
       // Legacy CRA routes → Next.js destinations
