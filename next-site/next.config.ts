@@ -6,6 +6,10 @@ const nextConfig: NextConfig = {
   },
   async redirects() {
     return [
+      { source: "/Librario/privacy", destination: "https://www.getlibrario.com/privacy", permanent: true },
+      { source: "/librario/privacy", destination: "https://www.getlibrario.com/privacy", permanent: true },
+      { source: "/Librario/support", destination: "https://www.getlibrario.com/support", permanent: true },
+      { source: "/librario/support", destination: "https://www.getlibrario.com/support", permanent: true },
       // Legacy CRA routes → Next.js destinations
       { source: "/Atom", destination: "/Atom/support", permanent: true },
       // The old site addressed posts by number
