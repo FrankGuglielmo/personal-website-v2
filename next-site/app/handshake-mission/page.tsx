@@ -27,8 +27,8 @@ export default function Missions() {
             </div>
           </div>
           <div className={styles.details}>
-            <small>01　/　Long-horizon tasks</small>
-            <h2>Paradiso</h2>
+            <small>01　/　Paradiso · Long-horizon tasks</small>
+            <h2>your year, wrapped</h2>
             <p>
               Build a year in pictures with a team of agents. Switch to the
               operator view to set the rules and review the final cut.

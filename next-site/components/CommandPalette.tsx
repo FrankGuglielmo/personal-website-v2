@@ -146,8 +146,8 @@ export default function CommandPalette() {
 
     const missions: Item[] = [
       { id: "missions", title: "Missions", subtitle: "All interactive missions", kind: "Catalog", glyph: glyphs.grid, keywords: "handshake-mission handshake missions demos prototypes", href: "/handshake-mission" },
-      { id: "paradiso-fellow", title: "Paradiso · Fellow studio", subtitle: "Build Frank’s Wrapped", kind: "Mission", glyph: glyphs.spark, keywords: "paradiso fellow agent photo recap wrapped", href: "/handshake-mission/paradiso/fellow" },
-      { id: "paradiso-operator", title: "Paradiso · Operator", subtitle: "Configure projects and review submissions", kind: "Mission", glyph: glyphs.role, keywords: "paradiso operator review quality settings", href: "/handshake-mission/paradiso/operator" },
+      { id: "paradiso-fellow", title: "Paradiso · Fellow studio", subtitle: "your year, wrapped", kind: "Mission", glyph: glyphs.spark, keywords: "your year wrapped paradiso fellow agent photo recap wrapped", href: "/handshake-mission/paradiso/fellow" },
+      { id: "paradiso-operator", title: "Paradiso · Operator", subtitle: "your year, wrapped · Setup and review", kind: "Mission", glyph: glyphs.role, keywords: "paradiso operator your year wrapped review quality settings", href: "/handshake-mission/paradiso/operator" },
       { id: "share-inbox", title: "Share to Inbox", subtitle: "Share a post from the feed", kind: "Mission", glyph: glyphs.link, keywords: "inbox messaging feed", href: "/handshake-mission/share-to-inbox" },
     ];
     const rest: Item[] = [
