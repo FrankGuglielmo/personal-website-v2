@@ -58,6 +58,7 @@ export default function Missions() {
             </p>
             <div className={styles.links}>
               <a href="/handshake-mission/share-to-inbox">Open demo ↗</a>
+              <a href="https://youtu.be/grqJSXwwD-M?si=BMrU2KLcild4nzC7" target="_blank" rel="noopener noreferrer">Video</a>
             </div>
           </div>
         </article>
