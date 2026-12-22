@@ -144,7 +144,14 @@ export default function CommandPalette() {
       },
     };
 
+    const missions: Item[] = [
+      { id: "missions", title: "Missions", subtitle: "All interactive missions", kind: "Catalog", glyph: glyphs.grid, keywords: "handshake-mission handshake missions demos prototypes", href: "/handshake-mission" },
+      { id: "paradiso-fellow", title: "Paradiso · Fellow studio", subtitle: "Build Frank’s Wrapped", kind: "Mission", glyph: glyphs.spark, keywords: "paradiso fellow agent photo recap wrapped", href: "/handshake-mission/paradiso/fellow" },
+      { id: "paradiso-operator", title: "Paradiso · Operator", subtitle: "Configure projects and review submissions", kind: "Mission", glyph: glyphs.role, keywords: "paradiso operator review quality settings", href: "/handshake-mission/paradiso/operator" },
+      { id: "share-inbox", title: "Share to Inbox", subtitle: "Share a post from the feed", kind: "Mission", glyph: glyphs.link, keywords: "inbox messaging feed", href: "/handshake-mission/share-to-inbox" },
+    ];
     const rest: Item[] = [
+      ...missions,
       ...projects
         .filter((p) => p.slug !== latest.slug)
         .map<Item>((p) => ({
@@ -185,7 +192,7 @@ export default function CommandPalette() {
       },
     ];
 
-    return { suggested: [roleItem, latestItem, funItem], everything: [roleItem, latestItem, ...rest, funItem] };
+    return { suggested: [roleItem, latestItem, missions[0], funItem], everything: [roleItem, latestItem, ...rest, funItem] };
   }, [line, isDark]);
 
   const term = query.trim().toLowerCase();
@@ -209,6 +216,7 @@ export default function CommandPalette() {
     hide();
     if (!item.href) return;
     if (item.external) window.open(item.href, "_blank", "noopener,noreferrer");
+    else if (item.href.startsWith("/handshake-mission/")) window.location.assign(item.href);
     else router.push(item.href);
   };
 

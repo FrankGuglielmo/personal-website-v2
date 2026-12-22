@@ -1,0 +1,176 @@
+.missions {
+  max-width: 1080px;
+  padding: clamp(88px, 10vw, 136px) 24px 84px;
+  margin: auto;
+  color: hsl(var(--color-text));
+}
+.kicker,
+.details small {
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: hsl(var(--color-muted));
+}
+.missions h1 {
+  font-size: clamp(48px, 7vw, 80px);
+  line-height: 1.1;
+  letter-spacing: -0.06em;
+  font-weight: 650;
+  margin: 12px 0;
+}
+.missions p {
+  line-height: 1.55;
+  font-size: 16px;
+  color: hsl(var(--color-text) / 0.75);
+}
+.missions kbd {
+  font: 13px monospace;
+  border: 1px solid hsl(var(--color-border));
+  padding: 3px 6px;
+  border-radius: 6px;
+}
+.grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 22px;
+  margin-top: 34px;
+}
+.grid article {
+  border-radius: 26px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  background: hsl(var(--color-surface) / 0.9);
+  border: 1px solid hsl(var(--color-border));
+  box-shadow: 0 8px 32px #122b4b09;
+}
+.studio,
+.inbox {
+  height: 224px;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+}
+.studio {
+  background: #133c37;
+}
+.card {
+  position: relative;
+  width: 136px;
+  height: 188px;
+  transform: rotate(-7deg);
+  background: linear-gradient(
+    #ff9770 59%,
+    #bb5046 59% 73%,
+    #71354e 73% 84%,
+    #2b203e 84%
+  );
+  border-radius: 9px;
+  color: #291f44;
+  padding: 15px;
+  box-shadow:
+    10px 9px #fff2d2,
+    20px 18px #dfa94e;
+}
+.card b,
+.card i {
+  display: block;
+  font: bold 42px/0.95 Georgia;
+  letter-spacing: -0.05em;
+}
+.card i {
+  font: italic 26px Georgia;
+}
+.card span {
+  font-size: 64px;
+  color: #ffdf7c;
+  position: absolute;
+  top: 66px;
+  right: 12px;
+}
+.inbox {
+  background: #e4ebff;
+}
+.inbox div {
+  background: white;
+  border-radius: 16px;
+  padding: 18px;
+  width: 235px;
+  color: #1a2a49;
+  transform: rotate(5deg);
+  box-shadow: 0 10px 26px #45689b22;
+}
+.inbox span,
+.inbox em {
+  float: right;
+  color: #235ce1;
+}
+.inbox i {
+  display: block;
+  margin: 12px 0;
+  background: #eef1f8;
+  border-radius: 8px;
+  height: 12px;
+}
+.inbox i + i {
+  width: 65%;
+}
+.inbox em {
+  font-size: 12px;
+  font-weight: 600;
+  background: #235ce1;
+  color: white;
+  padding: 6px 14px;
+  border-radius: 20px;
+  font-style: normal;
+}
+.details {
+  flex: 1;
+  padding: 26px;
+  display: flex;
+  flex-direction: column;
+}
+.details h2 {
+  font-size: 30px;
+  letter-spacing: -0.045em;
+  font-weight: 650;
+  margin: 6px 0;
+}
+.details p {
+  margin-bottom: 22px;
+  flex: 1;
+}
+.links {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.links a {
+  border-radius: 24px;
+  padding: 11px 16px;
+  font-size: 14px;
+  font-weight: 550;
+  border: 1px solid hsl(var(--color-border));
+}
+.links a:first-child {
+  background: hsl(var(--color-text));
+  color: hsl(var(--color-surface));
+}
+.links a:hover {
+  opacity: 0.78;
+}
+@media (max-width: 740px) {
+  .grid {
+    grid-template-columns: 1fr;
+  }
+  .missions {
+    padding-inline: 16px;
+  }
+  .details {
+    padding: 20px;
+  }
+  .links a {
+    padding: 10px 13px;
+  }
+}

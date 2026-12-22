@@ -2,7 +2,14 @@ import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
   async rewrites() {
-    return [{ source: "/paradiso/operator", destination: "/paradiso-operator.html" }, { source: "/paradiso/fellow", destination: "/paradiso.html" }, { source: "/handshake-mission/paradiso", destination: "/paradiso.html" }, { source: "/handshake-mission", destination: "/handshake-mission.html" }];
+    return [
+      { source: "/handshake-mission/paradiso/fellow", destination: "/paradiso.html" },
+      { source: "/handshake-mission/paradiso/operator", destination: "/paradiso-operator.html" },
+      { source: "/handshake-mission/share-to-inbox", destination: "/handshake-mission.html" },
+      { source: "/handshake-mission/paradiso", destination: "/paradiso.html" },
+      { source: "/paradiso/operator", destination: "/paradiso-operator.html" },
+      { source: "/paradiso/fellow", destination: "/paradiso.html" },
+    ];
   },
   async redirects() {
     return [
