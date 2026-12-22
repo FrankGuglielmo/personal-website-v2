@@ -125,10 +125,10 @@ body {
 .fg-hero { position: relative; padding: 132px 0 0; text-align: center; overflow: hidden; }
 .fg-avatar {
   width: 112px; height: 112px; border-radius: 50%; margin: 0 auto 28px;
-  background: linear-gradient(160deg, #7c68f0, #3b2a9e); overflow: hidden;
+  background: var(--fg-line); overflow: hidden;
   box-shadow: 0 0 0 4px var(--fg-canvas), 0 0 0 5px var(--fg-line);
 }
-.fg-avatar img { width: 128%; max-width: none; margin: 6px 0 0 -8%; display: block; }
+.fg-avatar img { width: 100%; height: 100%; object-fit: cover; display: block; }
 .fg-hero h1 { font-size: clamp(52px, 9vw, 96px); line-height: 1.02; font-weight: 700; letter-spacing: -0.04em; }
 .fg-lede {
   font-size: clamp(19px, 2.4vw, 24px); line-height: 1.35; color: var(--fg-ink-2);
