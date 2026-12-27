@@ -10,11 +10,13 @@ type Props = {
   /** Id of the heading inside that names the sheet. */
   labelledBy: string;
   closeLabel: string;
+  /** Sits beside the X and stays put while the sheet scrolls. */
+  action?: ReactNode;
   children: ReactNode;
 };
 
 /** A modal sheet. Closes from its X, a tap outside it, or Escape. */
-export default function Sheet({ open, onClose, origin, labelledBy, closeLabel, children }: Props) {
+export default function Sheet({ open, onClose, origin, labelledBy, closeLabel, action, children }: Props) {
   const dialog = useRef<HTMLDialogElement>(null);
 
   useEffect(() => {
@@ -68,6 +70,7 @@ export default function Sheet({ open, onClose, origin, labelledBy, closeLabel, c
     >
       <div className="st-sheet-page">
         <div className="st-sheet-close">
+          {action}
           <button type="button" className="fg-mode" onClick={onClose} aria-label={closeLabel}>
             <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true">
               <path d="M5 5l14 14M19 5L5 19" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" />

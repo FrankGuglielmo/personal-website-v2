@@ -12,6 +12,8 @@ export type Project = {
   imageAlt: string;
   /** Whether imageSrc is a tall phone screenshot rather than a wide image. */
   phoneShot?: boolean;
+  /** Phone screenshots shown side by side, in place of imageSrc. */
+  screens?: { src: string; alt: string; width: number; height: number }[];
   cardDescription: string;
   technologies: string[];
   url?: string;

@@ -135,11 +135,18 @@ html:has(.st) .fg-footer { margin-top: 0; border-top: 0; padding-top: 0; }
 .st-sheet::backdrop { background: rgba(0, 0, 0, 0.5); }
 .st-sheet-page { padding: 28px 20px 28px; }
 /* Stays in the corner while the sheet scrolls. */
-.st-sheet-close { position: sticky; top: 16px; z-index: 2; height: 0; display: flex; justify-content: flex-end; }
+.st-sheet-close { position: sticky; top: 16px; z-index: 2; height: 0; display: flex; justify-content: flex-end; gap: 10px; }
+.st-sheet-download {
+  display: flex; align-items: center; justify-content: center; gap: 8px; width: 44px; height: 44px; flex: none; border-radius: 22px;
+  background: var(--fg-accent); color: var(--fg-accent-ink); font-size: 15px; font-weight: 600;
+}
+.st-sheet-download span { display: none; }
 .st-sheet header { padding-right: 60px; }
 .st-sheet-project { display: flex; align-items: center; gap: 18px; }
 .st-sheet-project img { width: 84px; height: 84px; flex: none; align-self: flex-start; border-radius: 22.5%; object-fit: cover; background: #fff; box-shadow: 0 0 0 0.5px var(--fg-line), 0 10px 22px rgba(0, 0, 0, 0.14); }
 .st-sheet .fg-project-body { margin-top: 28px; }
+/* Leaves room for the download button as well as the X. */
+.st-sheet .st-sheet-resume { padding-right: 108px; }
 .st-sheet header h2 { font-size: clamp(30px, 6vw, 44px); line-height: 1.05; letter-spacing: -0.035em; font-weight: 700; }
 .st-sheet header p { color: var(--fg-ink-2); margin-top: 6px; }
 .st-sheet .fg-mode { width: 44px; height: 44px; flex: none; background: color-mix(in srgb, var(--fg-accent) 14%, var(--fg-canvas)); cursor: pointer; }
@@ -165,6 +172,9 @@ html:has(.st) .fg-footer { margin-top: 0; border-top: 0; padding-top: 0; }
   .st-actions { margin-top: 26px; }
   .st-text-apps { min-height: 0; }
   .st-sheet-page { padding: 44px 48px; }
+  .st-sheet-download { width: auto; padding: 0 18px 0 15px; }
+  .st-sheet-download span { display: inline; }
+  .st-sheet .st-sheet-resume { padding-right: 200px; }
 
   /* Lines the links up with the scene's text. */
   html:has(.st) .fg-footer { padding-bottom: 28px; }

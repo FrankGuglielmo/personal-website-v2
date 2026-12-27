@@ -15,6 +15,18 @@ const poses = ["librario", "together", "open"];
 /** The resume pose is head to toe; scrolling past the last scene carries on down to his boots. */
 const fullLength = { src: "/images/story/frank-resume-full.webp", width: 1300, height: 2040 };
 
+/** What the downloaded file is called. */
+const resumeFile = "Frank Guglielmo Resume.pdf";
+
+const downloadResume = (
+  <a className="st-sheet-download" href={resumePath} download={resumeFile} aria-label="Download resume">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+      <path d="M12 3v12M6.5 10 12 15.5 17.5 10M4 20.5h16" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" />
+    </svg>
+    <span>Download</span>
+  </a>
+);
+
 /** Share of the way to the next scene that is enough to change to it, so a short swipe does it. */
 const TRIGGER = 0.07;
 
@@ -284,7 +296,7 @@ export default function ScrollStory({ experience }: { experience: ReactNode }) {
             <h2 id="experience-title">Experience</h2>
             <p>Check out my resume!</p>
             <div className="st-actions">
-              <button type="button" className="fg-btn" aria-haspopup="dialog" onClick={() => setResumeOpen(true)}>Open my resume</button>
+              <a className="fg-btn" href={resumePath} download={resumeFile}>Download my resume</a>
             </div>
           </div>
         </div>
@@ -305,13 +317,12 @@ export default function ScrollStory({ experience }: { experience: ReactNode }) {
         </Sheet>
       )}
 
-      <Sheet open={resumeOpen} onClose={closeResume} origin={paper} labelledBy="resume-title" closeLabel="Close resume">
-        <header>
+      <Sheet open={resumeOpen} onClose={closeResume} origin={paper} labelledBy="resume-title" closeLabel="Close resume" action={downloadResume}>
+        <header className="st-sheet-resume">
           <h2 id="resume-title">{siteName}</h2>
           <p>Where I&rsquo;ve worked, most recent first.</p>
         </header>
         {experience}
-        <a className="fg-btn fg-btn-quiet" href={resumePath} target="_blank" rel="noreferrer">Download resume</a>
       </Sheet>
     </div>
   );
