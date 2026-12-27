@@ -1,12 +1,13 @@
 "use client";
 
-import { useCallback, useEffect, useRef, useState, type CSSProperties, type FocusEvent, type ReactNode } from "react";
+import { useCallback, useEffect, useRef, useState, type CSSProperties, type FocusEvent, type MouseEvent, type ReactNode } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { projects, getProject } from "@/data/projects";
+import { projects, getProject, type Project } from "@/data/projects";
 import { workItems } from "@/data/work";
 import { heroLead, heroSupport, resumePath, siteName } from "@/data/site";
-import ResumeSheet from "@/components/ResumeSheet";
+import ProjectDetails from "@/components/ProjectDetails";
+import Sheet from "@/components/Sheet";
 
 /** Frank in the same spot at the same scale; only his arms and head move between these. */
 const poses = ["librario", "together", "open", "resume"];
@@ -28,7 +29,10 @@ const HANDS_TOGETHER_MS = 380;
 export default function ScrollStory({ experience }: { experience: ReactNode }) {
   const story = useRef<HTMLDivElement>(null);
   const paper = useRef<HTMLAnchorElement>(null);
-  const [picked, setPicked] = useState<string | null>(null);
+  const tapped = useRef<HTMLElement>(null);
+  /** Kept after closing so the pop-up isn't empty while it shrinks away. */
+  const [picked, setPicked] = useState<Project | null>(null);
+  const [projectOpen, setProjectOpen] = useState(false);
   const [resumeOpen, setResumeOpen] = useState(false);
   const librario = getProject("librario");
 
@@ -147,6 +151,20 @@ export default function ScrollStory({ experience }: { experience: ReactNode }) {
   }, []);
 
   const closeResume = useCallback(() => setResumeOpen(false), []);
+  const closeProject = useCallback(() => setProjectOpen(false), []);
+
+  /** Links to a project's page that open it in a pop-up instead, unless a new tab was asked for. */
+  const projectLink = (project: Project) => ({
+    href: `/projects/${project.slug}`,
+    "aria-haspopup": "dialog" as const,
+    onClick: (event: MouseEvent<HTMLAnchorElement>) => {
+      if (event.metaKey || event.ctrlKey || event.shiftKey) return;
+      event.preventDefault();
+      tapped.current = event.currentTarget.querySelector("img") ?? event.currentTarget;
+      setPicked(project);
+      setProjectOpen(true);
+    },
+  });
 
   return (
     <div className="st" ref={story}>
@@ -184,7 +202,7 @@ export default function ScrollStory({ experience }: { experience: ReactNode }) {
         <section className="st-scene st-scene-librario" data-scene="1" aria-labelledby="librario-title" onFocus={onFocus}>
           <div className="st-pin">
             <div className="st-fig">
-              <Link className="st-held-app" href="/projects/librario" aria-label="See Librario">
+              <Link className="st-held-app" aria-label="See Librario" {...projectLink(librario)}>
                 <Image src={librario.icon} alt="" width={320} height={320} sizes="200px" />
               </Link>
             </div>
@@ -192,7 +210,7 @@ export default function ScrollStory({ experience }: { experience: ReactNode }) {
               <h2 id="librario-title">{librario.title}</h2>
               <p>{librario.cardDescription}</p>
               <div className="st-actions">
-                <Link className="fg-btn" href="/projects/librario">See Librario</Link>
+                <Link className="fg-btn" {...projectLink(librario)}>See Librario</Link>
               </div>
             </div>
           </div>
@@ -209,15 +227,10 @@ export default function ScrollStory({ experience }: { experience: ReactNode }) {
                 const across = i / (projects.length - 1) - 0.5;
                 return (
                   <li key={project.slug} style={{ "--x": across, "--dip": 1 - 4 * across * across } as CSSProperties}>
-                    <button
-                      type="button"
-                      aria-pressed={picked === project.slug}
-                      aria-label={project.title}
-                      onClick={() => setPicked((now) => (now === project.slug ? null : project.slug))}
-                    >
+                    <Link aria-label={project.title} {...projectLink(project)}>
                       <Image src={project.icon} alt="" width={168} height={168} sizes="96px" />
                       <span className="st-app-name">{project.shortTitle ?? project.title}</span>
-                    </button>
+                    </Link>
                   </li>
                 );
               })}
@@ -225,17 +238,7 @@ export default function ScrollStory({ experience }: { experience: ReactNode }) {
           </div>
           <div className="st-text st-text-apps">
             <h2 id="apps-title">Projects</h2>
-            <div aria-live="polite">
-              <p hidden={picked !== null}>Choose one to see what it does.</p>
-              {projects.map((project) => (
-                <div key={project.slug} className="st-picked" hidden={picked !== project.slug}>
-                  <p>
-                    <strong>{project.title}</strong> {project.cardDescription}
-                  </p>
-                  <Link className="fg-btn" href={`/projects/${project.slug}`}>See {project.shortTitle ?? project.title}</Link>
-                </div>
-              ))}
-            </div>
+            <p>Choose one to see what it does.</p>
           </div>
         </div>
         <i className="st-stop" />
@@ -279,9 +282,27 @@ export default function ScrollStory({ experience }: { experience: ReactNode }) {
         <i className="st-stop" />
       </section>
 
-      <ResumeSheet open={resumeOpen} onClose={closeResume} origin={paper}>
+      {picked && (
+        <Sheet open={projectOpen} onClose={closeProject} origin={tapped} labelledBy="project-title" closeLabel="Close project">
+          <header className="st-sheet-project">
+            <Image src={picked.icon} alt="" width={168} height={168} sizes="84px" />
+            <div>
+              <h2 id="project-title">{picked.title}</h2>
+              <p>{picked.projectDescription}</p>
+            </div>
+          </header>
+          <ProjectDetails project={picked} heading="h3" />
+        </Sheet>
+      )}
+
+      <Sheet open={resumeOpen} onClose={closeResume} origin={paper} labelledBy="resume-title" closeLabel="Close resume">
+        <header>
+          <h2 id="resume-title">{siteName}</h2>
+          <p>Where I&rsquo;ve worked, most recent first.</p>
+        </header>
         {experience}
-      </ResumeSheet>
+        <a className="fg-btn fg-btn-quiet" href={resumePath} target="_blank" rel="noreferrer">Download resume</a>
+      </Sheet>
     </div>
   );
 }

@@ -71,7 +71,6 @@
 .st-actions { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 18px; }
 .st .fg-btn { cursor: pointer; }
 .st-text-apps { min-height: 190px; }
-.st-picked .fg-btn { margin-top: 14px; }
 
 .st-held-app { position: absolute; left: 4%; width: 18%; bottom: 54.5%; aspect-ratio: 1; border-radius: 22.5%; transition: transform 0.25s var(--ease); }
 .st-held-app img { width: 100%; height: 100%; border-radius: inherit; object-fit: cover; box-shadow: 0 12px 24px rgba(10, 10, 30, 0.3), 0 2px 5px rgba(10, 10, 30, 0.2); }
@@ -89,11 +88,10 @@
   opacity: 1; transform: translate(calc(var(--x) * var(--size) * 5.7), calc(var(--dip) * var(--size) * 0.3));
   transition: transform 0.5s var(--ease), opacity 0.2s ease;
 }
-.st-apps button { position: relative; display: block; width: 100%; height: 100%; border-radius: 22.5%; cursor: pointer; }
-.st-apps button::after { content: ""; position: absolute; inset: -8px -3px -26px; }
+.st-apps a { position: relative; display: block; width: 100%; height: 100%; border-radius: 22.5%; cursor: pointer; }
+.st-apps a::after { content: ""; position: absolute; inset: -8px -3px -26px; }
 .st-apps img { width: 100%; height: 100%; border-radius: 22.5%; object-fit: cover; background: #fff; box-shadow: 0 0 0 0.5px rgba(0, 0, 0, 0.2), 0 8px 14px rgba(0, 0, 0, 0.36); transition: transform 0.25s var(--ease); }
-.st-apps button:hover img { transform: translateY(-8%); }
-.st-apps button[aria-pressed="true"] img { transform: translateY(-20%) scale(1.2); }
+.st-apps a:hover img { transform: translateY(-8%); }
 /* Names sit on hoodie, hands and window alike, so they carry their own dark edge. */
 .st-app-name {
   position: absolute; top: calc(100% + 6px); left: 50%; width: calc(var(--size) * 1.12); transform: translateX(-50%);
@@ -122,10 +120,15 @@
 }
 .st-sheet::backdrop { background: rgba(0, 0, 0, 0.5); }
 .st-sheet-page { padding: 28px 20px 28px; }
-.st-sheet header { display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; }
+/* Stays in the corner while the sheet scrolls. */
+.st-sheet-close { position: sticky; top: 16px; z-index: 2; height: 0; display: flex; justify-content: flex-end; }
+.st-sheet header { padding-right: 60px; }
+.st-sheet-project { display: flex; align-items: center; gap: 18px; }
+.st-sheet-project img { width: 84px; height: 84px; flex: none; align-self: flex-start; border-radius: 22.5%; object-fit: cover; background: #fff; box-shadow: 0 0 0 0.5px var(--fg-line), 0 10px 22px rgba(0, 0, 0, 0.14); }
+.st-sheet .fg-project-body { margin-top: 28px; }
 .st-sheet header h2 { font-size: clamp(30px, 6vw, 44px); line-height: 1.05; letter-spacing: -0.035em; font-weight: 700; }
 .st-sheet header p { color: var(--fg-ink-2); margin-top: 6px; }
-.st-sheet .fg-mode { width: 44px; height: 44px; flex: none; background: var(--fg-tint); cursor: pointer; }
+.st-sheet .fg-mode { width: 44px; height: 44px; flex: none; background: color-mix(in srgb, var(--fg-accent) 14%, var(--fg-canvas)); cursor: pointer; }
 .st-sheet .fg-xp { margin: 24px 0; }
 
 @media (min-width: 721px) {
@@ -140,7 +143,7 @@
   .st-text p { font-size: 21px; margin-top: 16px; }
   .st-scene-hello .st-text p { max-width: 27vw; }
   .st-actions { margin-top: 26px; }
-  .st-text-apps { min-height: 360px; }
+  .st-text-apps { min-height: 0; }
   .st-sheet-page { padding: 44px 48px; }
 }
 
@@ -156,7 +159,7 @@
   .st-text { bottom: calc(92px + env(safe-area-inset-bottom, 0px)); }
   .st-text h1 { font-size: 42px; }
   .st-text p { font-size: 16px; margin-top: 6px; }
-  .st-actions, .st-picked .fg-btn { margin-top: 12px; }
+  .st-actions { margin-top: 12px; }
   .st-text-apps { min-height: 168px; }
 }
 /* Phones held sideways: text beside the figure, scaled to the short screen. */
@@ -165,8 +168,7 @@
   .st-text { top: 56%; }
   .st-text h1, .st-text h2 { font-size: 34px; }
   .st-text p { font-size: 16px; margin-top: 8px; }
-  .st-actions, .st-picked .fg-btn { margin-top: 12px; }
-  .st-text-apps { min-height: 190px; }
+  .st-actions { margin-top: 12px; }
 }
 
 /* The story needs JavaScript to change scenes, so without it the scenes simply stack. */
@@ -175,9 +177,15 @@
   .st .st-scene { height: auto; margin: 0; }
   .st .st-pin { position: static; height: auto; opacity: 1; pointer-events: auto; padding: 72px 0 0; }
   .st .st-pin > .st-fig { display: none; }
+  .st .st-scene-apps .st-pin { display: flex; flex-direction: column-reverse; }
+  .st .st-scene-apps .st-fig { display: block; position: static; width: auto; aspect-ratio: auto; transform: none; }
+  .st .st-apps { position: static; display: flex; flex-wrap: wrap; gap: 18px; width: auto; padding: 20px 24px 0; }
+  .st .st-apps li { --size: 72px; position: static; height: auto; opacity: 1; transform: none; }
+  .st .st-apps a { display: block; width: auto; height: auto; }
+  .st .st-apps img { width: var(--size); height: var(--size); }
+  .st .st-text-apps { min-height: 0; }
+  .st .st-app-name { display: block; position: static; width: auto; margin-top: 6px; transform: none; color: inherit; text-shadow: none; }
   .st .st-text { position: static; width: auto; margin: 0 24px; }
-  .st .st-picked[hidden] { display: block; margin-top: 20px; }
-  .st .st-text p[hidden] { display: none; }
   .st dialog.st-sheet { display: block; position: static; width: auto; max-height: none; }
   .st .st-sheet .fg-mode { display: none; }
 }
