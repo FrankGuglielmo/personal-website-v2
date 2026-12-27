@@ -8,22 +8,22 @@ import { workItems } from "@/data/work";
 import { heroLead, heroSupport, resumePath, siteName } from "@/data/site";
 import ResumeSheet from "@/components/ResumeSheet";
 
-/** Frames of the hands opening, from fingertips together to palms out. */
-const handFrames = Array.from({ length: 7 }, (_, i) => `/images/story/hands-${i}.webp`);
+/** Frank in the same spot at the same scale; only his arms and head move between these. */
+const poses = ["librario", "together", "open", "resume"];
 
-/** How far through each scene to land when keyboard focus jumps to it. */
-const settlePoints = [0, 0.45, 0.72, 0.6];
+/** Share of the way to the next scene that is enough to change to it, so a short swipe does it. */
+const TRIGGER = 0.07;
 
-const clamp = (n: number) => Math.min(1, Math.max(0, n));
-/** 0 before `from`, 1 after `to`, eased in between. */
-const ramp = (p: number, from: number, to: number) => {
-  const t = clamp((p - from) / (to - from));
-  return t * t * (3 - 2 * t);
-};
+/** How far a scroll has to turn back before it counts as going the other way. */
+const TURN = 0.04;
+
+/** How long the hands stay together before they open on the apps. */
+const HANDS_TOGETHER_MS = 380;
 
 /**
- * The homepage story. One stage stays pinned behind four scenes; scrolling moves
- * between Frank's photo and his character holding Librario, every app, and a resume.
+ * The homepage story. One stage stays pinned behind four scenes: Frank's headshot, then
+ * Frank holding Librario, every app, and his resume. Scrolling only picks the scene; the change
+ * itself is a short CSS transition, so the page never rests halfway between two photos.
  */
 export default function ScrollStory({ experience }: { experience: ReactNode }) {
   const story = useRef<HTMLDivElement>(null);
@@ -35,57 +35,106 @@ export default function ScrollStory({ experience }: { experience: ReactNode }) {
   useEffect(() => {
     const root = story.current;
     if (!root) return;
-    const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
     const scenes = Array.from(root.querySelectorAll<HTMLElement>("[data-scene]"));
-    const frames = Array.from(root.querySelectorAll<HTMLElement>("[data-frame]"));
+    const stops = Array.from(root.querySelectorAll<HTMLElement>(".st-stop"));
+    const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const footer = document.querySelector<HTMLElement>(".fg-footer");
+    const snaps = footer ? [...stops, footer] : stops;
+    let current = -1;
+    let forward = true;
+    let furthest = 0;
     let queued = 0;
+    /** The stop a swipe started from, until the page comes to rest. A swipe moves one stop at most. */
+    let swipeFrom: number | null = null;
+    let touching = false;
+    let settling = 0;
+    let opening = 0;
 
-    const draw = () => {
+    const show = (next: number) => {
+      if (next === current) return;
+      current = next;
+      root.dataset.show = String(next);
+      scenes.forEach((scene, i) => scene.toggleAttribute("data-active", i === next));
+      window.clearTimeout(opening);
+      root.removeAttribute("data-open");
+      if (next === 2) {
+        opening = window.setTimeout(() => root.setAttribute("data-open", ""), reduceMotion.matches ? 0 : HANDS_TOGETHER_MS);
+      }
+    };
+
+    const read = () => {
       queued = 0;
-      const top = root.getBoundingClientRect().top;
-      const view = scenes[0].firstElementChild!.clientHeight;
-      // Progress through each scene: 0 as it pins, 1 as the next one takes over.
-      const p = scenes.map((s) => (-top - s.offsetTop) / Math.max(1, s.offsetHeight - view));
-      const set = (name: string, value: number) => root.style.setProperty(name, value.toFixed(4));
+      const first = stops[0].getBoundingClientRect().top;
+      const step = stops[1].getBoundingClientRect().top - first;
+      const at = -first / step;
+      const last = scenes.length - 1;
+      if (current < 0) {
+        furthest = at;
+        show(Math.min(last, Math.max(0, Math.round(at))));
+        return;
+      }
+      if (forward ? at < furthest - TURN : at > furthest + TURN) {
+        forward = !forward;
+        furthest = at;
+      } else {
+        furthest = forward ? Math.max(furthest, at) : Math.min(furthest, at);
+      }
+      let next = forward ? Math.ceil(at - TRIGGER) : Math.floor(at + TRIGGER);
+      if (swipeFrom !== null) next = Math.min(swipeFrom + 1, Math.max(swipeFrom - 1, next));
+      show(Math.min(last, Math.max(0, next)));
 
-      // Frank's photo leaves the window before his character steps in, so the two faces never blend.
-      const toLibrario = ramp(p[0], 0.62, 0.86);
-      const toHands = ramp(p[1], 0.86, 1);
-      const toResume = ramp(p[2], 0.9, 1);
-      set("--photo", 1 - ramp(p[0], 0.42, 0.7));
-      set("--fig-librario", toLibrario * (1 - toHands));
-      set("--fig-hands", toHands * (1 - toResume));
-      set("--fig-resume", toResume);
+      // Once a swipe has changed the scene, that scene's stop is the only place it can come to rest.
+      // Without this a slow swipe springs back and a hard one skips a scene.
+      const target = Math.min(snaps.length - 1, Math.max(0, next));
+      const committed = swipeFrom !== null && target !== swipeFrom;
+      snaps.forEach((el, i) => el.toggleAttribute("data-passed", committed && i !== target));
 
-      const open = reduceMotion.matches ? 1 : clamp((p[2] - 0.1) / 0.38);
-      const frame = Math.round(open * (frames.length - 1));
-      frames.forEach((f, i) => (f.style.visibility = i === frame ? "visible" : "hidden"));
-      set("--spread", reduceMotion.matches ? 1 : ramp(open, 0.15, 1));
-
-      const shown = [
-        1 - ramp(p[0], 0.35, 0.7),
-        ramp(p[1], 0, 0.14) * (1 - ramp(p[1], 0.8, 0.94)),
-        ramp(p[2], 0, 0.08) * (1 - ramp(p[2], 0.86, 0.96)),
-        ramp(p[3], 0, 0.2),
-      ];
-      scenes.forEach((s, i) => {
-        s.style.setProperty("--shown", shown[i].toFixed(4));
-        s.toggleAttribute("data-active", shown[i] > 0.5);
-      });
+      window.clearTimeout(settling);
+      settling = window.setTimeout(settle, 140);
+    };
+    const settle = () => {
+      if (touching) return;
+      swipeFrom = null;
+      snaps.forEach((el) => el.removeAttribute("data-passed"));
+    };
+    const onTouchStart = () => {
+      touching = true;
+      swipeFrom = null;
+    };
+    const onTouchMove = (event: TouchEvent) => {
+      if (swipeFrom !== null || event.touches.length > 1) return;
+      const first = stops[0].getBoundingClientRect().top;
+      const at = -first / (stops[1].getBoundingClientRect().top - first);
+      // Past the last scene there is only the footer, which counts as one more stop.
+      swipeFrom = at > scenes.length - 1 + TRIGGER ? scenes.length : Math.max(0, current);
+    };
+    const onTouchEnd = () => {
+      touching = false;
+      window.clearTimeout(settling);
+      settling = window.setTimeout(settle, 140);
     };
     const queue = () => {
-      if (!queued) queued = requestAnimationFrame(draw);
+      if (!queued) queued = requestAnimationFrame(read);
     };
 
-    draw();
+    read();
     window.addEventListener("scroll", queue, { passive: true });
     window.addEventListener("resize", queue);
-    reduceMotion.addEventListener("change", queue);
+    window.addEventListener("touchstart", onTouchStart, { passive: true });
+    window.addEventListener("touchmove", onTouchMove, { passive: true });
+    window.addEventListener("touchend", onTouchEnd);
+    window.addEventListener("touchcancel", onTouchEnd);
     return () => {
       cancelAnimationFrame(queued);
+      window.clearTimeout(opening);
+      window.clearTimeout(settling);
+      footer?.removeAttribute("data-passed");
       window.removeEventListener("scroll", queue);
       window.removeEventListener("resize", queue);
-      reduceMotion.removeEventListener("change", queue);
+      window.removeEventListener("touchstart", onTouchStart);
+      window.removeEventListener("touchmove", onTouchMove);
+      window.removeEventListener("touchend", onTouchEnd);
+      window.removeEventListener("touchcancel", onTouchEnd);
     };
   }, []);
 
@@ -93,10 +142,8 @@ export default function ScrollStory({ experience }: { experience: ReactNode }) {
   const onFocus = useCallback((event: FocusEvent<HTMLElement>) => {
     const scene = event.currentTarget;
     if (scene.hasAttribute("data-active") || !event.target.matches(":focus-visible")) return;
-    const view = scene.firstElementChild!.clientHeight;
-    const settle = settlePoints[Number(scene.dataset.scene)];
-    const top = scene.getBoundingClientRect().top + window.scrollY;
-    window.scrollTo({ top: top + settle * (scene.offsetHeight - view), behavior: "instant" });
+    const stop = scene.querySelector(".st-stop")!;
+    window.scrollTo({ top: stop.getBoundingClientRect().top + window.scrollY, behavior: "instant" });
   }, []);
 
   const closeResume = useCallback(() => setResumeOpen(false), []);
@@ -109,16 +156,10 @@ export default function ScrollStory({ experience }: { experience: ReactNode }) {
           <div className="st-photo">
             <Image className="st-bg" src="/images/story/office-frank.jpg" alt="" fill sizes="(max-width: 720px) 100vh, 100vw" priority />
           </div>
-          <div className="st-fig st-fig-librario">
-            <Image src="/images/story/librario.webp" alt="" fill sizes="(max-width: 720px) 113vw, 60vw" loading="eager" />
-          </div>
-          <div className="st-fig st-fig-hands">
-            {handFrames.map((src, i) => (
-              <Image key={src} data-frame={i} src={src} alt="" fill sizes="(max-width: 720px) 103vw, 50vw" loading="eager" style={{ visibility: i ? "hidden" : "visible" }} />
+          <div className="st-fig">
+            {poses.map((pose) => (
+              <Image key={pose} className={`st-pose st-pose-${pose}`} src={`/images/story/frank-${pose}.webp`} alt="" fill sizes="(max-width: 720px) 123vw, 70vw" loading="eager" />
             ))}
-          </div>
-          <div className="st-fig st-fig-resume">
-            <Image src="/images/story/resume.webp" alt="" fill sizes="(max-width: 720px) 113vw, 60vw" loading="eager" />
           </div>
           <div className="st-scrim" />
         </div>
@@ -136,12 +177,13 @@ export default function ScrollStory({ experience }: { experience: ReactNode }) {
           </div>
         </div>
         <span id="home" className="st-mark" />
+        <i className="st-stop" />
       </section>
 
       {librario && (
         <section className="st-scene st-scene-librario" data-scene="1" aria-labelledby="librario-title" onFocus={onFocus}>
           <div className="st-pin">
-            <div className="st-fig st-fig-librario">
+            <div className="st-fig">
               <Link className="st-held-app" href="/projects/librario" aria-label="See Librario">
                 <Image src={librario.icon} alt="" width={320} height={320} sizes="200px" />
               </Link>
@@ -155,12 +197,13 @@ export default function ScrollStory({ experience }: { experience: ReactNode }) {
             </div>
           </div>
           <span id="projects" className="st-mark" />
+          <i className="st-stop" />
         </section>
       )}
 
       <section className="st-scene st-scene-apps" data-scene="2" aria-labelledby="apps-title" onFocus={onFocus}>
         <div className="st-pin">
-          <div className="st-fig st-fig-hands">
+          <div className="st-fig">
             <ul className="st-apps">
               {projects.map((project, i) => {
                 const across = i / (projects.length - 1) - 0.5;
@@ -182,7 +225,7 @@ export default function ScrollStory({ experience }: { experience: ReactNode }) {
           <div className="st-text st-text-apps">
             <h2 id="apps-title">Everything I&rsquo;ve built</h2>
             <div aria-live="polite">
-              <p hidden={picked !== null}>Pick one up to see what it does.</p>
+              <p hidden={picked !== null}>Choose one to see what it does.</p>
               {projects.map((project) => (
                 <div key={project.slug} className="st-picked" hidden={picked !== project.slug}>
                   <p>
@@ -194,11 +237,12 @@ export default function ScrollStory({ experience }: { experience: ReactNode }) {
             </div>
           </div>
         </div>
+        <i className="st-stop" />
       </section>
 
       <section className="st-scene st-scene-resume" data-scene="3" aria-labelledby="experience-title" onFocus={onFocus}>
         <div className="st-pin">
-          <div className="st-fig st-fig-resume">
+          <div className="st-fig">
             {/* Without JavaScript this is a plain link to the PDF. */}
             <a
               ref={paper}
@@ -224,13 +268,14 @@ export default function ScrollStory({ experience }: { experience: ReactNode }) {
           </div>
           <div className="st-text">
             <h2 id="experience-title">Experience</h2>
-            <p>Take my resume. It opens up into everywhere I&rsquo;ve worked.</p>
+            <p>Open my resume to see everywhere I&rsquo;ve worked.</p>
             <div className="st-actions">
               <button type="button" className="fg-btn" aria-haspopup="dialog" onClick={() => setResumeOpen(true)}>Open my resume</button>
             </div>
           </div>
         </div>
         <span id="experience" className="st-mark" />
+        <i className="st-stop" />
       </section>
 
       <ResumeSheet open={resumeOpen} onClose={closeResume} origin={paper}>

@@ -1,44 +1,67 @@
 /* Homepage scroll story. One pinned stage, four scenes drawn over it. */
 .st {
-  --photo: 1; --fig-librario: 0; --fig-hands: 0; --fig-resume: 0; --spread: 0;
+  /* Scroll distance from one scene to the next. */
+  --step: 75svh;
+  --ease: cubic-bezier(0.3, 0.7, 0.2, 1);
+  --fig-w: min(123vw, 62svh); --fig-top: 11svh;
+  --fig-x: 50vw;
   position: relative;
   /* The stage fills behind collapsing browser toolbars; this keeps it and the last scene releasing together. */
   padding-bottom: calc(100lvh - 100svh);
 }
-.st-track { position: absolute; inset: 0; }
-.st-stage { position: sticky; top: 0; height: 100lvh; overflow: hidden; background: var(--fg-canvas); }
-.st-photo { position: absolute; inset: 0; opacity: var(--photo); }
-.st .st-bg { object-fit: cover; object-position: 56% 0; height: 76svh !important; }
-.dark .st-bg { filter: brightness(0.72); }
-.st-stage > .st-fig { will-change: opacity; }
-.st-stage > .st-fig-librario { opacity: var(--fig-librario); }
-.st-stage > .st-fig-hands { opacity: var(--fig-hands); }
-.st-stage > .st-fig-resume { opacity: var(--fig-resume); }
-.st-stage > .st-fig img { filter: drop-shadow(0 14px 26px rgba(20, 20, 30, 0.28)); }
-.dark .st-stage > .st-fig img { filter: brightness(0.92) drop-shadow(0 14px 26px rgba(0, 0, 0, 0.5)); }
-.st-scrim {
-  position: absolute; inset: 0;
-  background: linear-gradient(transparent 50svh, color-mix(in srgb, var(--fg-canvas) 86%, transparent) 64svh, var(--fg-canvas) 71svh);
+/* On touch screens one swipe, however short or hard, moves exactly one scene. */
+@media (pointer: coarse) {
+  .st { --step: 55svh; }
+  html:has(.st) { scroll-snap-type: y mandatory; scroll-padding-top: 0; }
+  .st-stop { scroll-snap-align: start; scroll-snap-stop: always; }
+  html:has(.st) .fg-footer { scroll-snap-align: end; }
+  html:has(.st) [data-passed] { scroll-snap-align: none; }
 }
 
-/* Each scene starts where the one before it lets go, so something is always on stage. */
-.st-scene { --shown: 0; position: relative; height: 200svh; margin-top: -100svh; pointer-events: none; }
-.st-scene-hello { --shown: 1; height: 180svh; margin-top: 0; }
-.st-scene-apps { height: 290svh; }
-.st-scene-resume { height: 180svh; }
-.st-pin { position: sticky; top: 0; height: 100svh; overflow: hidden; opacity: var(--shown); }
-.st-scene[data-active] .st-pin { pointer-events: auto; }
-/* Where in-page links land: far enough in that the scene has settled. */
-.st-mark { position: absolute; top: 60svh; height: calc(100% - 100svh); width: 1px; pointer-events: none; }
-.st-scene-hello .st-mark { top: 0; height: 80svh; }
-.st-scene-librario .st-mark { height: 240svh; }
+.st-track { position: absolute; inset: 0; }
+.st-stage { position: sticky; top: 0; height: 100lvh; overflow: hidden; background: var(--fg-canvas); }
+.st .st-bg { object-fit: cover; object-position: 56% 0; height: 76svh !important; }
+.dark .st-bg { filter: brightness(0.72); }
+.st-photo { position: absolute; inset: 0; opacity: 0; transition: opacity 0.4s ease; }
+.st:not([data-show]) .st-photo, .st[data-show="0"] .st-photo { opacity: 1; }
+.st-scrim {
+  position: absolute; inset: 0;
+  background: linear-gradient(transparent 48svh, color-mix(in srgb, var(--fg-canvas) 86%, transparent) 62svh, var(--fg-canvas) 68svh);
+}
 
-/* The figure box is shared by the stage and the scene, so what he holds lines up with his hands. */
-.st-fig { position: absolute; }
-.st-fig-librario, .st-fig-resume { width: min(113vw, 52svh); aspect-ratio: 960 / 1280; top: 11svh; }
-.st-fig-librario { left: calc(50% - min(50vw, 24svh)); }
-.st-fig-resume { right: calc(50% - min(50vw, 24svh)); }
-.st-fig-hands { width: min(102vw, 48svh); aspect-ratio: 900 / 1341; top: 8svh; left: 50%; transform: translateX(-50%); }
+/* The figure box is shared by the stage and the scenes, so what he holds lines up with his hands. */
+.st-fig {
+  position: absolute; width: var(--fig-w); aspect-ratio: 1300 / 1100; top: var(--fig-top); left: calc(var(--fig-x) - var(--fig-w) / 2);
+  transform: translateX(var(--pan, 0)); transition: transform 0.45s var(--ease);
+}
+.st-scene-librario, .st[data-show="0"] .st-stage, .st[data-show="1"] .st-stage { --pan: 9%; }
+.st-scene-resume, .st[data-show="3"] .st-stage { --pan: -11%; }
+/* The outgoing pose waits for the incoming one to cover it, so he never looks see-through. */
+.st-pose { opacity: 0; transition: opacity 0.22s ease 0.16s; }
+.st[data-show="1"] .st-pose-librario,
+.st[data-show="2"]:not([data-open]) .st-pose-together,
+.st[data-show="2"][data-open] .st-pose-open,
+.st[data-show="3"] .st-pose-resume { opacity: 1; z-index: 1; transition: opacity 0.26s ease; }
+.st[data-show="0"] .st-pose { transition: opacity 0.3s ease; }
+.dark .st-pose { filter: brightness(0.92); }
+/* On phones the photo ends above the text, so fade its cut edge out. */
+@media (max-width: 720px) {
+  .st-stage .st-fig { -webkit-mask-image: linear-gradient(#000 74%, transparent 97%); mask-image: linear-gradient(#000 74%, transparent 97%); }
+}
+
+/* Neighbouring scenes overlap by a step each way, so whichever one is chosen is already pinned. */
+.st-scene { position: relative; height: calc(100svh + 2 * var(--step)); margin-top: calc(-100svh - var(--step)); pointer-events: none; }
+.st-scene-hello { height: calc(100svh + var(--step)); margin-top: 0; }
+.st-scene-resume { height: calc(100svh + var(--step)); }
+.st-pin { position: sticky; top: 0; height: 100svh; overflow: hidden; opacity: 0; transition: opacity 0.16s ease; }
+.st-scene[data-active] .st-pin, .st:not([data-show]) .st-scene-hello .st-pin { opacity: 1; pointer-events: auto; transition: opacity 0.3s ease 0.14s; }
+.st-stop, .st-mark { position: absolute; left: 0; width: 1px; top: var(--step); pointer-events: none; }
+.st-stop { height: 1px; }
+.st-scene-hello .st-stop, .st-scene-hello .st-mark { top: 0; }
+/* Marks are where in-page links land, and tell the navigation which section is showing. */
+.st-mark { height: 100svh; }
+.st-scene-hello .st-mark { height: calc(0.8 * var(--step) + 40svh); }
+.st-scene-librario .st-mark { height: calc(1.8 * var(--step) + 40svh); }
 
 .st-text { position: absolute; left: 24px; right: 24px; bottom: calc(104px + env(safe-area-inset-bottom, 0px)); }
 .st-text h1 { font-size: clamp(46px, 13.6vw, 60px); line-height: 1; letter-spacing: -0.045em; font-weight: 700; }
@@ -51,31 +74,36 @@
 .st-text-apps h2 { font-size: min(8.8vw, 48px); }
 .st-picked .fg-btn { margin-top: 14px; }
 
-.st-held-app { position: absolute; left: 4.5%; width: 21%; bottom: 64.6%; aspect-ratio: 1; border-radius: 22.5%; transform: rotate(-4deg); transition: transform 0.25s cubic-bezier(0.2, 0.8, 0.2, 1); }
-.st-held-app img { width: 100%; height: 100%; border-radius: inherit; object-fit: cover; box-shadow: 0 16px 26px rgba(10, 10, 30, 0.34), 0 2px 5px rgba(10, 10, 30, 0.22); }
-.st-held-app:hover { transform: rotate(0deg) translateY(-6%); }
+.st-held-app { position: absolute; left: 4%; width: 18%; bottom: 54.5%; aspect-ratio: 1; border-radius: 22.5%; transition: transform 0.25s var(--ease); }
+.st-held-app img { width: 100%; height: 100%; border-radius: inherit; object-fit: cover; box-shadow: 0 12px 24px rgba(10, 10, 30, 0.3), 0 2px 5px rgba(10, 10, 30, 0.2); }
+.st-held-app:hover { transform: translateY(-5%); }
 
-/* A row between his palms, resting slightly lower in the middle. */
-.st-apps { position: absolute; left: 50%; top: 57%; width: 0; margin: 0; padding: 0; list-style: none; }
+/* A row between his hands, a touch lower in the middle. */
+.st-apps { position: absolute; left: 50%; top: 52%; width: 0; margin: 0; padding: 0; list-style: none; }
 .st-apps li {
-  --size: calc(min(102vw, 48svh) * 0.124);
-  position: absolute; width: var(--size); height: var(--size); left: calc(var(--size) / -2);
-  opacity: var(--spread);
-  transform: translate(calc(var(--x) * var(--spread) * var(--size) * 5.7), calc(var(--dip) * var(--size) * 0.34)) scale(calc(0.4 + 0.6 * var(--spread)));
+  --size: calc(var(--fig-w) * 0.095);
+  position: absolute; width: var(--size); height: var(--size); left: calc(var(--size) / -2); opacity: 0;
+  transform: translateY(calc(var(--size) * 0.3)) scale(0.6);
+  transition: transform 0.2s ease, opacity 0.12s ease;
 }
-.st-apps button { display: block; width: 100%; height: 100%; border-radius: 22.5%; cursor: pointer; transition: transform 0.25s cubic-bezier(0.2, 0.8, 0.2, 1); }
+.st[data-open] .st-apps li {
+  opacity: 1; transform: translate(calc(var(--x) * var(--size) * 5.7), calc(var(--dip) * var(--size) * 0.3));
+  transition: transform 0.5s var(--ease), opacity 0.2s ease;
+}
+.st-apps button { position: relative; display: block; width: 100%; height: 100%; border-radius: 22.5%; cursor: pointer; transition: transform 0.25s var(--ease); }
+.st-apps button::after { content: ""; position: absolute; inset: -8px -3px; }
 .st-apps img { width: 100%; height: 100%; border-radius: 22.5%; object-fit: cover; background: #fff; box-shadow: 0 0 0 0.5px rgba(0, 0, 0, 0.2), 0 8px 14px rgba(0, 0, 0, 0.36); }
-.st-apps button:hover { transform: translateY(-10%); }
-.st-apps button[aria-pressed="true"] { transform: translateY(-42%) scale(1.22); }
+.st-apps button:hover { transform: translateY(-8%); }
+.st-apps button[aria-pressed="true"] { transform: translateY(-30%) scale(1.2); }
 
 .st-paper {
-  position: absolute; left: 73%; width: 24%; bottom: 62.4%; aspect-ratio: 8.5 / 11; container-type: inline-size;
-  display: flex; flex-direction: column; padding: 2.4% 2.4% 0; overflow: hidden;
-  background: #fff; color: #1d1d1f; border-radius: 3px; transform: rotate(5deg); transform-origin: 60% 100%;
-  box-shadow: 0 16px 28px rgba(10, 10, 30, 0.32), 0 1px 3px rgba(10, 10, 30, 0.3);
-  transition: transform 0.25s cubic-bezier(0.2, 0.8, 0.2, 1);
+  position: absolute; left: 79%; width: 19.5%; bottom: 55%; aspect-ratio: 8.5 / 11; container-type: inline-size;
+  display: flex; flex-direction: column; padding: 2.1% 2.1% 0; overflow: hidden;
+  background: #fff; color: #1d1d1f; border-radius: 3px; transform: rotate(2deg); transform-origin: 60% 100%;
+  box-shadow: 0 12px 24px rgba(10, 10, 30, 0.28), 0 1px 3px rgba(10, 10, 30, 0.28);
+  transition: transform 0.25s var(--ease);
 }
-.st-paper:hover { transform: rotate(1deg) translateY(-3%) scale(1.04); }
+.st-paper:hover { transform: rotate(0deg) translateY(-2%) scale(1.03); }
 .st-paper-name { font-size: 10.5cqw; font-weight: 700; letter-spacing: -0.03em; line-height: 1.1; white-space: nowrap; }
 .st-paper-job { display: block; margin-top: 6cqw; }
 .st-paper-job b { display: block; font-size: 6.4cqw; line-height: 1.2; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
@@ -98,11 +126,9 @@
 @media (min-width: 721px) {
   .st .st-bg { object-position: 50% 24%; height: 100% !important; }
   .st-scrim { background: linear-gradient(90deg, color-mix(in srgb, var(--fg-canvas) 94%, transparent) 14%, color-mix(in srgb, var(--fg-canvas) 78%, transparent) 32%, transparent 56%); }
-  .st-fig-librario, .st-fig-resume { width: min(56vw, 82svh); top: 12svh; right: auto; }
-  .st-fig-librario { left: 40vw; }
-  .st-fig-resume { left: 38vw; }
-  .st-fig-hands { width: min(50vw, 74svh); top: 9svh; left: 68%; }
-  .st-apps li { --size: calc(min(50vw, 74svh) * 0.124); }
+  .st { --fig-w: min(70vw, 118svh); --fig-top: calc(100svh - var(--fig-w) * 0.84); --fig-x: 66vw; }
+  .st-scene-librario, .st[data-show="0"] .st-stage, .st[data-show="1"] .st-stage { --pan: 4%; }
+  .st-scene-resume, .st[data-show="3"] .st-stage { --pan: -4%; }
   .st-text { left: max(48px, 50vw - 620px); right: auto; bottom: auto; top: 50%; width: min(34vw, 440px); transform: translateY(-50%); }
   .st-text h1 { font-size: clamp(56px, 7vw, 104px); }
   .st-text h2 { font-size: clamp(48px, 5.6vw, 84px); }
@@ -115,16 +141,14 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .st-held-app, .st-apps button, .st-paper { transition: none; }
+  .st-fig, .st-apps li, .st[data-open] .st-apps li, .st-held-app, .st-apps button, .st-paper { transition: none; }
 }
 @media (prefers-contrast: more) {
   .st-text p { color: var(--fg-ink); }
 }
 /* Short phones: a smaller figure, so his hands stay clear of the text. */
 @media (max-width: 720px) and (max-height: 690px) {
-  .st-fig-librario, .st-fig-resume { top: 4svh; }
-  .st-fig-hands { width: 44svh; top: 2svh; }
-  .st-apps li { --size: 5.6svh; }
+  .st { --fig-top: 7svh; --fig-w: min(123vw, 58svh); }
   .st-text { bottom: calc(92px + env(safe-area-inset-bottom, 0px)); }
   .st-text h1 { font-size: 42px; }
   .st-text p { font-size: 16px; margin-top: 6px; }
@@ -133,12 +157,12 @@
 }
 /* Phones held sideways: text beside the figure, scaled to the short screen. */
 @media (min-width: 721px) and (max-height: 520px) {
+  .st { --fig-w: min(60vw, 96svh); }
   .st-text { top: 56%; }
   .st-text h1, .st-text h2, .st-text-apps h2 { font-size: 34px; }
   .st-text p { font-size: 16px; margin-top: 8px; }
   .st-actions, .st-picked .fg-btn { margin-top: 12px; }
   .st-text-apps { min-height: 190px; }
-  .st-apps li { --size: 44px; }
 }
 
 /* The story needs JavaScript to change scenes, so without it the scenes simply stack. */
