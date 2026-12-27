@@ -248,7 +248,7 @@ export default function ScrollStory({ experience }: { experience: ReactNode }) {
           </div>
           <div className="st-text st-text-apps">
             <h2 id="apps-title">Projects</h2>
-            <p>Choose one to see what it does.</p>
+            <p>Here are some of my favorite personal projects I&rsquo;ve worked on.</p>
           </div>
         </div>
         <i className="st-stop" />
@@ -282,7 +282,7 @@ export default function ScrollStory({ experience }: { experience: ReactNode }) {
           </div>
           <div className="st-text">
             <h2 id="experience-title">Experience</h2>
-            <p>Open my resume to see everywhere I&rsquo;ve worked.</p>
+            <p>Check out my resume!</p>
             <div className="st-actions">
               <button type="button" className="fg-btn" aria-haspopup="dialog" onClick={() => setResumeOpen(true)}>Open my resume</button>
             </div>
