@@ -1,0 +1,230 @@
+/* Homepage scroll story. One pinned stage, four scenes drawn over it. */
+.st {
+  /* Scroll distance from one scene to the next. */
+  --step: 75svh;
+  --ease: cubic-bezier(0.3, 0.7, 0.2, 1);
+  --fig-w: min(123vw, 62svh); --fig-top: 11svh;
+  --fig-x: 50vw;
+  /* How far the last scene continues below the screen: down to his boots, plus a little floor. */
+  --legs: max(0px, var(--fig-top) + var(--fig-w) * 1.51 + 28px - 100svh);
+  position: relative;
+  /* The stage fills behind collapsing browser toolbars; this keeps it and the last scene releasing together. */
+  padding-bottom: calc(100lvh - 100svh);
+}
+/* On touch screens one swipe, however short or hard, moves exactly one scene. */
+@media (pointer: coarse) {
+  .st { --step: 55svh; }
+  html:has(.st) { scroll-snap-type: y mandatory; scroll-padding-top: 0; }
+  .st-stop { scroll-snap-align: start; scroll-snap-stop: always; }
+  html:has(.st) .fg-footer { scroll-snap-align: end; }
+  html:has(.st) [data-passed] { scroll-snap-align: none; }
+}
+
+.st-track { position: absolute; inset: 0; }
+.st-stage { position: sticky; top: 0; height: calc(100lvh + var(--legs)); overflow: hidden; background: var(--fg-canvas); }
+.st .st-bg { object-fit: cover; object-position: 56% 0; height: 76svh !important; }
+.dark .st-bg { filter: brightness(0.72); }
+.st-photo { position: absolute; inset: 0 0 auto; height: 100lvh; opacity: 0; transition: opacity 0.4s ease; }
+.st:not([data-show]) .st-photo, .st[data-show="0"] .st-photo { opacity: 1; }
+.st-scrim {
+  position: absolute; inset: 0; transition: opacity 0.3s ease;
+  background: linear-gradient(transparent 48svh, color-mix(in srgb, var(--fg-canvas) 86%, transparent) 62svh, var(--fg-canvas) 68svh);
+}
+
+/* The figure box is shared by the stage and the scenes, so what he holds lines up with his hands. */
+.st-fig {
+  position: absolute; width: var(--fig-w); aspect-ratio: 1300 / 1100; top: var(--fig-top); left: calc(var(--fig-x) - var(--fig-w) / 2);
+  transform: translateX(var(--pan, 0)); transition: transform 0.45s var(--ease);
+}
+.st-scene-librario, .st[data-show="0"] .st-stage, .st[data-show="1"] .st-stage { --pan: 9%; }
+.st-scene-resume, .st[data-show="3"] .st-stage { --pan: -11%; }
+/* The outgoing pose waits for the incoming one to cover it, so he never looks see-through. */
+.st-pose { opacity: 0; transition: opacity 0.22s ease 0.16s; }
+.st[data-show="1"] .st-pose-librario,
+.st[data-show="2"]:not([data-open]) .st-pose-together,
+.st[data-show="2"][data-open] .st-pose-open,
+.st[data-show="3"] .st-pose-resume { opacity: 1; z-index: 1; transition: opacity 0.26s ease; }
+.st[data-show="0"] .st-pose { transition: opacity 0.3s ease; }
+.st-stage .st-pose-resume, .st-fig-full img { position: absolute; top: 0; left: 0; width: 100%; height: auto; max-width: none; }
+.st-stage .st-fig-full { display: none; }
+.dark .st-pose, .dark .st-fig-full img { filter: brightness(0.92); }
+/* On phones the photo ends above the text, so fade its cut edge out. */
+@media (max-width: 720px) {
+  .st-stage .st-fig-full { display: block; opacity: 0; transition: opacity 0.3s ease; }
+  .st[data-past] .st-fig-full { opacity: 1; }
+  .st-scene-resume .st-text { transition: opacity 0.2s ease; }
+  .st[data-past] .st-scene-resume .st-text { opacity: 0; pointer-events: none; }
+  .st-stage .st-fig:not(.st-fig-full) { -webkit-mask-image: linear-gradient(#000 74%, transparent 97%); mask-image: linear-gradient(#000 74%, transparent 97%); }
+}
+
+/* Neighbouring scenes overlap by a step each way, so whichever one is chosen is already pinned. */
+.st-scene { position: relative; height: calc(100svh + 2 * var(--step)); margin-top: calc(-100svh - var(--step)); pointer-events: none; }
+.st-scene-hello { height: calc(100svh + var(--step)); margin-top: 0; }
+.st-scene-resume { height: calc(100svh + var(--step) + var(--legs)); }
+.st-scene-resume .st-pin { height: calc(100svh + var(--legs)); }
+.st-pin { position: sticky; top: 0; height: 100svh; overflow: hidden; opacity: 0; transition: opacity 0.16s ease; }
+.st-scene[data-active] .st-pin, .st:not([data-show]) .st-scene-hello .st-pin { opacity: 1; pointer-events: auto; transition: opacity 0.3s ease 0.14s; }
+.st-stop, .st-mark { position: absolute; left: 0; width: 1px; top: var(--step); pointer-events: none; }
+.st-stop { height: 1px; }
+.st-scene-hello .st-stop, .st-scene-hello .st-mark { top: 0; }
+/* Marks are where in-page links land, and tell the navigation which section is showing. */
+.st-mark { height: 100svh; }
+.st-scene-resume .st-mark { height: calc(100svh + var(--legs)); }
+.st-scene-hello .st-mark { height: calc(0.8 * var(--step) + 40svh); }
+.st-scene-librario .st-mark { height: calc(1.8 * var(--step) + 40svh); }
+
+.st-text { position: absolute; left: 24px; right: 24px; bottom: calc(104px + env(safe-area-inset-bottom, 0px)); }
+.st-scene-resume .st-text { bottom: calc(104px + var(--legs) + env(safe-area-inset-bottom, 0px)); }
+.st-text h1 { font-size: clamp(46px, 13.6vw, 60px); line-height: 1; letter-spacing: -0.045em; font-weight: 700; }
+.st-text h2 { font-size: clamp(36px, 10.4vw, 48px); line-height: 1.03; letter-spacing: -0.038em; font-weight: 700; }
+.st-text p { font-size: 18px; line-height: 1.36; color: var(--fg-ink-2); margin-top: 10px; letter-spacing: -0.016em; text-wrap: pretty; }
+.st-text strong { display: block; color: var(--fg-ink); font-weight: 600; }
+.st-actions { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 18px; }
+.st .fg-btn { cursor: pointer; }
+.st-text-apps { min-height: 190px; }
+
+.st-held-app { position: absolute; left: 4%; width: 18%; bottom: 54.5%; aspect-ratio: 1; border-radius: 22.5%; transition: transform 0.25s var(--ease); }
+.st-held-app img { width: 100%; height: 100%; border-radius: inherit; object-fit: cover; box-shadow: 0 12px 24px rgba(10, 10, 30, 0.3), 0 2px 5px rgba(10, 10, 30, 0.2); }
+.st-held-app:hover { transform: translateY(-5%); }
+
+/* A row between his hands, a touch lower in the middle. */
+.st-apps { position: absolute; left: 50%; top: 52%; width: 0; margin: 0; padding: 0; list-style: none; }
+.st-apps li {
+  --size: calc(var(--fig-w) * 0.095);
+  position: absolute; width: var(--size); height: var(--size); left: calc(var(--size) / -2); opacity: 0;
+  transform: translateY(calc(var(--size) * 0.3)) scale(0.6);
+  transition: transform 0.2s ease, opacity 0.12s ease;
+}
+.st[data-open] .st-apps li {
+  opacity: 1; transform: translate(calc(var(--x) * var(--size) * 5.7), calc(var(--dip) * var(--size) * 0.3));
+  transition: transform 0.5s var(--ease), opacity 0.2s ease;
+}
+.st-apps a { position: relative; display: block; width: 100%; height: 100%; border-radius: 22.5%; cursor: pointer; }
+.st-apps a::after { content: ""; position: absolute; inset: -8px -3px -26px; }
+.st-apps img { width: 100%; height: 100%; border-radius: 22.5%; object-fit: cover; background: #fff; box-shadow: 0 0 0 0.5px rgba(0, 0, 0, 0.2), 0 8px 14px rgba(0, 0, 0, 0.36); transition: transform 0.25s var(--ease); }
+.st-apps a:hover img { transform: translateY(-8%); }
+/* Names sit on hoodie, hands and window alike, so they carry their own dark edge. */
+.st-app-name {
+  position: absolute; top: calc(100% + 6px); left: 50%; width: calc(var(--size) * 1.12); transform: translateX(-50%);
+  color: #fff; font-size: clamp(11px, calc(var(--size) * 0.19), 15px); font-weight: 600; line-height: 1.12; letter-spacing: -0.02em; text-align: center;
+  text-shadow: 0 0 2px rgba(0, 0, 0, 0.9), 0 0 5px rgba(0, 0, 0, 0.75), 0 1px 10px rgba(0, 0, 0, 0.6);
+}
+
+.st-paper {
+  position: absolute; left: 79%; width: 19.5%; bottom: 55%; aspect-ratio: 8.5 / 11; container-type: inline-size;
+  display: flex; flex-direction: column; justify-content: space-between; padding: 2.1% 2.1% 2.4%; overflow: hidden;
+  background: #fff; color: #1d1d1f; border-radius: 3px; transform: rotate(2deg); transform-origin: 60% 100%;
+  box-shadow: 0 12px 24px rgba(10, 10, 30, 0.28), 0 1px 3px rgba(10, 10, 30, 0.28);
+  transition: transform 0.25s var(--ease);
+}
+.st-paper:hover { transform: rotate(0deg) translateY(-2%) scale(1.03); }
+.st-paper-name { font-size: 10.5cqw; font-weight: 700; letter-spacing: -0.03em; line-height: 1.1; white-space: nowrap; }
+.st-paper-job { display: block; }
+.st-paper-job b { display: block; font-size: 6.4cqw; line-height: 1.2; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.st-paper-job i { display: block; height: 1.9cqw; margin-top: 2.2cqw; border-radius: 2px; background: #d9d9de; }
+.st-paper-job i:last-child { width: 68%; }
+
+/* The footer picks up right under his boots, on the same color as the floor. */
+html:has(.st) .fg-footer { margin-top: 0; border-top: 0; padding-top: 0; }
+
+/* Resume at reading size */
+.st-sheet {
+  width: min(860px, 100vw - 24px); max-width: none; max-height: calc(100dvh - 24px); margin: auto; padding: 0; border: 0;
+  border-radius: 28px; background: var(--fg-canvas); color: var(--fg-ink); overflow-y: auto; overscroll-behavior: contain; transform-origin: 0 0;
+}
+.st-sheet::backdrop { background: rgba(0, 0, 0, 0.5); }
+.st-sheet-page { padding: 28px 20px 28px; }
+/* Stays in the corner while the sheet scrolls. */
+.st-sheet-close { position: sticky; top: 16px; z-index: 2; height: 0; display: flex; justify-content: flex-end; gap: 10px; }
+.st-sheet-download {
+  display: flex; align-items: center; justify-content: center; gap: 8px; width: 44px; height: 44px; flex: none; border-radius: 22px;
+  background: var(--fg-accent); color: var(--fg-accent-ink); font-size: 15px; font-weight: 600;
+}
+.st-sheet-download span { display: none; }
+.st-sheet header { padding-right: 60px; }
+.st-sheet-project { display: flex; align-items: center; gap: 18px; }
+.st-sheet-project img { width: 84px; height: 84px; flex: none; align-self: flex-start; border-radius: 22.5%; object-fit: cover; background: #fff; box-shadow: 0 0 0 0.5px var(--fg-line), 0 10px 22px rgba(0, 0, 0, 0.14); }
+.st-sheet .fg-project-body { margin-top: 28px; }
+/* Leaves room for the download button as well as the X. */
+.st-sheet .st-sheet-resume { padding-right: 108px; }
+.st-sheet header h2 { font-size: clamp(30px, 6vw, 44px); line-height: 1.05; letter-spacing: -0.035em; font-weight: 700; }
+.st-sheet header p { color: var(--fg-ink-2); margin-top: 6px; }
+.st-sheet .fg-mode { width: 44px; height: 44px; flex: none; background: color-mix(in srgb, var(--fg-accent) 14%, var(--fg-canvas)); cursor: pointer; }
+.st-sheet .fg-xp { margin: 24px 0; }
+
+@media (min-width: 721px) {
+  .st .st-photo .st-bg { object-position: 50% 24%; height: 100% !important; }
+  /* The same framing as the headshot, but uncropped below so the window carries on as he scrolls up. */
+  .st-stage > .st-bg {
+    --side: max(100vw, 100lvh);
+    inset: calc((100lvh - var(--side)) * 0.24) auto auto calc(50vw - var(--side) / 2) !important; width: var(--side) !important; height: var(--side) !important; max-width: none;
+    -webkit-mask-image: linear-gradient(#000 62%, transparent 94%); mask-image: linear-gradient(#000 62%, transparent 94%);
+  }
+  .st-scrim { background: linear-gradient(90deg, color-mix(in srgb, var(--fg-canvas) 94%, transparent) 14%, color-mix(in srgb, var(--fg-canvas) 78%, transparent) 32%, transparent 56%); }
+  .st { --fig-w: min(70vw, 118svh); --fig-top: calc(100svh - var(--fig-w) * 0.84); --fig-x: 66vw; }
+  .st-scene-librario, .st[data-show="0"] .st-stage, .st[data-show="1"] .st-stage { --pan: 4%; }
+  .st-scene-resume, .st[data-show="3"] .st-stage { --pan: -4%; }
+  .st-text, .st-scene-resume .st-text { left: max(48px, 50vw - 620px); right: auto; bottom: auto; top: 50svh; width: min(34vw, 440px); transform: translateY(-50%); }
+  .st-text h1 { font-size: clamp(56px, 7vw, 104px); }
+  .st-text h2 { font-size: clamp(48px, 5.6vw, 84px); }
+  .st-text p { font-size: 21px; margin-top: 16px; }
+  .st-scene-hello .st-text p { max-width: 27vw; }
+  .st-actions { margin-top: 26px; }
+  .st-text-apps { min-height: 0; }
+  .st-sheet-page { padding: 44px 48px; }
+  .st-sheet-download { width: auto; padding: 0 18px 0 15px; }
+  .st-sheet-download span { display: inline; }
+  .st-sheet .st-sheet-resume { padding-right: 200px; }
+
+  /* Lines the links up with the scene's text. */
+  html:has(.st) .fg-footer { padding-bottom: 28px; }
+  html:has(.st) .fg-footer .fg-wrap { max-width: 1336px; padding: 0 48px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .st-fig, .st-apps li, .st[data-open] .st-apps li, .st-held-app, .st-apps img, .st-paper { transition: none; }
+}
+@media (prefers-contrast: more) {
+  .st-text p { color: var(--fg-ink); }
+}
+/* Short phones: a smaller figure, so his hands stay clear of the text. */
+@media (max-width: 720px) and (max-height: 690px) {
+  .st { --fig-top: 7svh; --fig-w: min(123vw, 58svh); }
+  .st-text { bottom: calc(92px + env(safe-area-inset-bottom, 0px)); }
+  .st-scene-resume .st-text { bottom: calc(92px + var(--legs) + env(safe-area-inset-bottom, 0px)); }
+  .st-text h1 { font-size: 42px; }
+  .st-text p { font-size: 16px; margin-top: 6px; }
+  .st-actions { margin-top: 12px; }
+  .st-text-apps { min-height: 168px; }
+}
+/* Phones held sideways: text beside the figure, scaled to the short screen. */
+@media (min-width: 721px) and (max-height: 520px) {
+  .st { --fig-w: min(60vw, 96svh); }
+  html:has(.st) .fg-footer { padding-bottom: 4px; }
+  html:has(.st) .fg-footer .fg-wrap { flex-wrap: nowrap; gap: 14px; font-size: 13px; white-space: nowrap; }
+  html:has(.st) .fg-footer nav, html:has(.st) .fg-clocks { gap: 14px; flex-wrap: nowrap; }
+  .st-text { top: 56svh; }
+  .st-text h1, .st-text h2 { font-size: 34px; }
+  .st-text p { font-size: 16px; margin-top: 8px; }
+  .st-actions { margin-top: 12px; }
+}
+
+/* The story needs JavaScript to change scenes, so without it the scenes simply stack. */
+@media (scripting: none) {
+  .st .st-track { display: none; }
+  html:has(.st) .fg-footer { margin-top: 48px; }
+  .st .st-scene { height: auto; margin: 0; }
+  .st .st-pin { position: static; height: auto; opacity: 1; pointer-events: auto; padding: 72px 0 0; }
+  .st .st-pin > .st-fig { display: none; }
+  .st .st-scene-apps .st-pin { display: flex; flex-direction: column-reverse; }
+  .st .st-scene-apps .st-fig { display: block; position: static; width: auto; aspect-ratio: auto; transform: none; }
+  .st .st-apps { position: static; display: flex; flex-wrap: wrap; gap: 18px; width: auto; padding: 20px 24px 0; }
+  .st .st-apps li { --size: 72px; position: static; height: auto; opacity: 1; transform: none; }
+  .st .st-apps a { display: block; width: auto; height: auto; }
+  .st .st-apps img { width: var(--size); height: var(--size); }
+  .st .st-text-apps { min-height: 0; }
+  .st .st-app-name { display: block; position: static; width: auto; margin-top: 6px; transform: none; color: inherit; text-shadow: none; }
+  .st .st-text { position: static; width: auto; margin: 0 24px; }
+  .st dialog.st-sheet { display: block; position: static; width: auto; max-height: none; }
+  .st .st-sheet .fg-mode { display: none; }
+}

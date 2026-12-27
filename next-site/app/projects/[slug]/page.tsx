@@ -3,6 +3,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { getProject, projects } from "@/data/projects";
+import ProjectDetails from "@/components/ProjectDetails";
 import { CompactTile } from "@/components/ProjectTiles";
 import { pageMetadata, siteName, siteUrl } from "@/data/site";
 
@@ -82,49 +83,7 @@ export default async function ProjectPage({ params }: Params) {
           </div>
         </header>
 
-        <div className="fg-project-body">
-          <section className="fg-panel" aria-labelledby="how-title">
-            <h2 id="how-title">How it works</h2>
-            <p>{project.blurb}</p>
-            {project.url && (
-              <p style={{ marginTop: 24 }}>
-                <a className="fg-btn" href={project.url} target="_blank" rel="noreferrer">
-                  {project.urlLabel ?? "Visit the project"}
-                </a>
-              </p>
-            )}
-          </section>
-          <aside className="fg-panel" aria-label="Project details">
-            <dl className="fg-facts">
-              <div>
-                <dt>Built with</dt>
-                <dd>{project.technologies.join(", ")}</dd>
-              </div>
-              {project.builtAt && (
-                <div>
-                  <dt>Built at</dt>
-                  <dd>{project.builtAt}</dd>
-                </div>
-              )}
-              {project.badge && (
-                <div>
-                  <dt>Recognition</dt>
-                  <dd>{project.badge}</dd>
-                </div>
-              )}
-            </dl>
-          </aside>
-        </div>
-
-        {project.imageSrc !== project.icon && (
-          <div className={`fg-shot${project.phoneShot ? " fg-shot-phone" : ""}`}>
-            {project.phoneShot ? (
-              <Image src={project.imageSrc} alt={project.imageAlt} width={433} height={948} sizes="320px" />
-            ) : (
-              <Image src={project.imageSrc} alt={project.imageAlt} width={2880} height={1461} sizes="(min-width: 1068px) 1020px, 100vw" />
-            )}
-          </div>
-        )}
+        <ProjectDetails project={project} />
 
         <section className="fg-more" aria-labelledby="more-title">
           <h2 id="more-title">More projects</h2>

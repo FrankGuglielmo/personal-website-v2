@@ -12,6 +12,8 @@ export type Project = {
   imageAlt: string;
   /** Whether imageSrc is a tall phone screenshot rather than a wide image. */
   phoneShot?: boolean;
+  /** Phone screenshots shown side by side, in place of imageSrc. */
+  screens?: { src: string; alt: string; width: number; height: number }[];
   cardDescription: string;
   technologies: string[];
   url?: string;
@@ -42,7 +44,6 @@ export const projects: Project[] = [
     blurb: "Client built with Swift/SwiftUI, communicating with a Python gRPC backend to match users with nearby study/work spots.",
     builtAt: "University of San Francisco",
     badge: "1st place, hackathon",
-    featured: true,
   },
   {
     id: 3,
@@ -51,8 +52,14 @@ export const projects: Project[] = [
     icon: "/images/projects/librario.png",
     imageSrc: "/images/projects/librario.png",
     imageAlt: "Librario app icon, a koala in a graduation cap reading a book",
+    screens: [
+      { src: "/images/projects/librario-game.webp", alt: "A Librario game in progress: the word FLOAT linked across the letter board for 825 points", width: 840, height: 1821 },
+      { src: "/images/projects/librario-menu.webp", alt: "Librario's main menu, drawn as a stack of books beside its koala mascot", width: 840, height: 1821 },
+    ],
     cardDescription: "A word puzzle game for iOS with live leaderboards.",
     technologies: ["Swift", "SwiftUI", "GameKit"],
+    url: "https://apps.apple.com/us/app/librario/id6713957281",
+    urlLabel: "Get it on the App Store",
     projectDescription: "A grid-based word puzzle with leaderboards and custom letter generation.",
     blurb: "Real-time leaderboards via GameKit and dynamic letter generation for engaging gameplay.",
     badge: "On the App Store",
