@@ -53,8 +53,9 @@ export const projects: Project[] = [
     imageSrc: "/images/projects/librario.png",
     imageAlt: "Librario app icon, a koala in a graduation cap reading a book",
     screens: [
-      { src: "/images/projects/librario-game.webp", alt: "A Librario game in progress: the word FLOAT linked across the letter board for 825 points", width: 840, height: 1821 },
-      { src: "/images/projects/librario-menu.webp", alt: "Librario's main menu, drawn as a stack of books beside its koala mascot", width: 840, height: 1821 },
+      { src: "/images/projects/librario-board.webp", alt: "A Librario game in progress: a board of letter tiles at level 9 with a score of 85,250", width: 840, height: 1721 },
+      { src: "/images/projects/librario-home.webp", alt: "Librario's main menu, with its koala mascot reading in a library and book-shaped buttons", width: 840, height: 1721 },
+      { src: "/images/projects/librario-library.webp", alt: "My Library in Librario, listing bookmarked words with their meanings and best scores", width: 840, height: 1721 },
     ],
     cardDescription: "A word puzzle game for iOS with live leaderboards.",
     technologies: ["Swift", "SwiftUI", "GameKit"],

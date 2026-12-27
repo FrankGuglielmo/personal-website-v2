@@ -241,6 +241,7 @@ body {
 .fg-shot.fg-shot-phone img { width: min(320px, 80%); border-radius: 30px 30px 0 0; box-shadow: 0 0 0 0.5px var(--fg-line), 0 -4px 30px rgba(0, 0, 0, 0.1); }
 .fg-shot.fg-screens { flex-wrap: wrap; align-items: flex-start; gap: 24px; padding: 32px 24px; }
 .fg-screens img { flex: 0 1 280px; width: 280px; min-width: 0; border-radius: 28px; box-shadow: 0 0 0 0.5px var(--fg-line), 0 8px 28px rgba(0, 0, 0, 0.12); }
+@media (min-width: 721px) { .fg-shot.fg-screens { flex-wrap: nowrap; } }
 .fg-more h2 { font-size: 32px; letter-spacing: -0.03em; font-weight: 700; margin-top: 72px; }
 .fg-more .fg-grid { margin-top: 24px; }
 
