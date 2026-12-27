@@ -112,16 +112,16 @@
 
 .st-paper {
   position: absolute; left: 79%; width: 19.5%; bottom: 55%; aspect-ratio: 8.5 / 11; container-type: inline-size;
-  display: flex; flex-direction: column; padding: 2.1% 2.1% 0; overflow: hidden;
+  display: flex; flex-direction: column; justify-content: space-between; padding: 2.1% 2.1% 2.4%; overflow: hidden;
   background: #fff; color: #1d1d1f; border-radius: 3px; transform: rotate(2deg); transform-origin: 60% 100%;
   box-shadow: 0 12px 24px rgba(10, 10, 30, 0.28), 0 1px 3px rgba(10, 10, 30, 0.28);
   transition: transform 0.25s var(--ease);
 }
 .st-paper:hover { transform: rotate(0deg) translateY(-2%) scale(1.03); }
 .st-paper-name { font-size: 10.5cqw; font-weight: 700; letter-spacing: -0.03em; line-height: 1.1; white-space: nowrap; }
-.st-paper-job { display: block; margin-top: 6cqw; }
+.st-paper-job { display: block; }
 .st-paper-job b { display: block; font-size: 6.4cqw; line-height: 1.2; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.st-paper-job i { display: block; height: 2cqw; margin-top: 2.2cqw; border-radius: 2px; background: #d9d9de; }
+.st-paper-job i { display: block; height: 1.9cqw; margin-top: 2.2cqw; border-radius: 2px; background: #d9d9de; }
 .st-paper-job i:last-child { width: 68%; }
 
 /* The footer picks up right under his boots, on the same color as the floor. */

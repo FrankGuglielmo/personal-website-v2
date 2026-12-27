@@ -288,6 +288,7 @@ export default function ScrollStory({ experience }: { experience: ReactNode }) {
                   <b>{item.company}</b>
                   <i />
                   <i />
+                  <i />
                 </span>
               ))}
             </a>
