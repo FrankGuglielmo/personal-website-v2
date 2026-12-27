@@ -10,7 +10,10 @@ import ProjectDetails from "@/components/ProjectDetails";
 import Sheet from "@/components/Sheet";
 
 /** Frank in the same spot at the same scale; only his arms and head move between these. */
-const poses = ["librario", "together", "open", "resume"];
+const poses = ["librario", "together", "open"];
+
+/** The resume pose is head to toe; scrolling past the last scene carries on down to his boots. */
+const fullLength = { src: "/images/story/frank-resume-full.webp", width: 1300, height: 2040 };
 
 /** Share of the way to the next scene that is enough to change to it, so a short swipe does it. */
 const TRIGGER = 0.07;
@@ -75,6 +78,7 @@ export default function ScrollStory({ experience }: { experience: ReactNode }) {
       if (current < 0) {
         furthest = at;
         show(Math.min(last, Math.max(0, Math.round(at))));
+        root.toggleAttribute("data-past", at > last + TRIGGER);
         return;
       }
       if (forward ? at < furthest - TURN : at > furthest + TURN) {
@@ -86,6 +90,7 @@ export default function ScrollStory({ experience }: { experience: ReactNode }) {
       let next = forward ? Math.ceil(at - TRIGGER) : Math.floor(at + TRIGGER);
       if (swipeFrom !== null) next = Math.min(swipeFrom + 1, Math.max(swipeFrom - 1, next));
       show(Math.min(last, Math.max(0, next)));
+      root.toggleAttribute("data-past", at > last + TRIGGER);
 
       // Once a swipe has changed the scene, that scene's stop is the only place it can come to rest.
       // Without this a slow swipe springs back and a hard one skips a scene.
@@ -178,8 +183,13 @@ export default function ScrollStory({ experience }: { experience: ReactNode }) {
             {poses.map((pose) => (
               <Image key={pose} className={`st-pose st-pose-${pose}`} src={`/images/story/frank-${pose}.webp`} alt="" fill sizes="(max-width: 720px) 123vw, 70vw" loading="eager" />
             ))}
+            <Image {...fullLength} alt="" className="st-pose st-pose-resume" sizes="(max-width: 720px) 123vw, 70vw" loading="eager" />
           </div>
           <div className="st-scrim" />
+          {/* On phones the text sits over his legs, so he is drawn again in front once it clears. */}
+          <div className="st-fig st-fig-full">
+            <Image {...fullLength} alt="" sizes="(max-width: 720px) 123vw, 70vw" loading="eager" />
+          </div>
         </div>
       </div>
 
