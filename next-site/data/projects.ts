@@ -58,6 +58,8 @@ export const projects: Project[] = [
     ],
     cardDescription: "A word puzzle game for iOS with live leaderboards.",
     technologies: ["Swift", "SwiftUI", "GameKit"],
+    url: "https://apps.apple.com/us/app/librario/id6713957281",
+    urlLabel: "Get it on the App Store",
     projectDescription: "A grid-based word puzzle with leaderboards and custom letter generation.",
     blurb: "Real-time leaderboards via GameKit and dynamic letter generation for engaging gameplay.",
     badge: "On the App Store",

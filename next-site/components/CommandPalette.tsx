@@ -2,7 +2,7 @@
 
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import Image from "next/image";
-import { usePathname, useRouter } from "next/navigation";
+import { useRouter } from "next/navigation";
 import { projects } from "@/data/projects";
 import { workItems } from "@/data/work";
 import { funLines } from "@/data/facts";
@@ -12,8 +12,6 @@ import { toggleTheme, useIsDark } from "@/lib/theme";
 
 /** Fire this on `window` to open the spotlight from anywhere. */
 export const OPEN_PALETTE_EVENT = "fg:open-palette";
-
-const SEEN_KEY = "fg-spotlight-seen";
 
 type Item = {
   id: string;
@@ -50,7 +48,6 @@ function randomIndex(length: number, not: number): number {
 
 export default function CommandPalette() {
   const router = useRouter();
-  const pathname = usePathname() ?? "/";
   const isDark = useIsDark();
   const dialogRef = useRef<HTMLDialogElement | null>(null);
   const inputRef = useRef<HTMLInputElement | null>(null);
@@ -68,9 +65,6 @@ export default function CommandPalette() {
     setLineIndex((current) => randomIndex(funLines.length, current));
     dialog.showModal();
     setOpen(true);
-    try {
-      sessionStorage.setItem(SEEN_KEY, "1");
-    } catch {}
   }, []);
 
   const hide = useCallback(() => dialogRef.current?.close(), []);
@@ -91,18 +85,6 @@ export default function CommandPalette() {
       window.removeEventListener(OPEN_PALETTE_EVENT, show);
     };
   }, [show, hide]);
-
-  // Greet a visitor once per browser session, on the home page, where there is a keyboard.
-  useEffect(() => {
-    if (pathname !== "/") return;
-    let seen = true;
-    try {
-      seen = sessionStorage.getItem(SEEN_KEY) === "1";
-    } catch {}
-    if (seen || !window.matchMedia("(min-width: 721px) and (hover: hover)").matches) return;
-    const id = window.setTimeout(show, 700);
-    return () => window.clearTimeout(id);
-  }, [pathname, show]);
 
   const line = funLines[lineIndex] ?? funLines[0];
 
