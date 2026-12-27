@@ -216,6 +216,7 @@ export default function ScrollStory({ experience }: { experience: ReactNode }) {
                       onClick={() => setPicked((now) => (now === project.slug ? null : project.slug))}
                     >
                       <Image src={project.icon} alt="" width={168} height={168} sizes="96px" />
+                      <span className="st-app-name">{project.shortTitle ?? project.title}</span>
                     </button>
                   </li>
                 );
@@ -223,7 +224,7 @@ export default function ScrollStory({ experience }: { experience: ReactNode }) {
             </ul>
           </div>
           <div className="st-text st-text-apps">
-            <h2 id="apps-title">Everything I&rsquo;ve built</h2>
+            <h2 id="apps-title">Projects</h2>
             <div aria-live="polite">
               <p hidden={picked !== null}>Choose one to see what it does.</p>
               {projects.map((project) => (
