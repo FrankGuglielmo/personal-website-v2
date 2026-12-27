@@ -42,7 +42,6 @@ export const projects: Project[] = [
     blurb: "Client built with Swift/SwiftUI, communicating with a Python gRPC backend to match users with nearby study/work spots.",
     builtAt: "University of San Francisco",
     badge: "1st place, hackathon",
-    featured: true,
   },
   {
     id: 3,
